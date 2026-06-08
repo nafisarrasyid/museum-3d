@@ -1,0 +1,109 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="marbleBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#E8DFC6"/>
+      <stop offset="60%" stop-color="#B8A978"/>
+      <stop offset="100%" stop-color="#7D6A3E"/>
+    </linearGradient>
+    <linearGradient id="marble" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6F0DC"/>
+      <stop offset="100%" stop-color="#C9BE9A"/>
+    </linearGradient>
+    <linearGradient id="darkInk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5A4418"/>
+      <stop offset="100%" stop-color="#3A2B0D"/>
+    </linearGradient>
+    <pattern id="marbleGrain" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="0.5" fill="#7D6A3E" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#marbleBg)"/>
+  <rect width="800" height="600" fill="url(#marbleGrain)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#darkInk)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#darkInk)" stroke-width="0.6" opacity="0.55"/>
+  <g stroke="url(#darkInk)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- Half-lotus pose detail & lotus pedestal -->
+  <g transform="translate(400, 330)">
+    <!-- Drapery above -->
+    <g stroke="url(#darkInk)" stroke-width="0.7" fill="url(#marble)" opacity="0.95">
+      <path d="M -140 -160 Q -130 -100 -125 -50 L 125 -50 Q 130 -100 140 -160 Q 0 -180 -140 -160 Z"/>
+    </g>
+    <!-- Fold lines -->
+    <g stroke="url(#darkInk)" stroke-width="0.6" fill="none" opacity="0.5">
+      <path d="M -100 -155 Q -95 -100 -92 -55"/>
+      <path d="M -60 -170 Q -58 -110 -55 -55"/>
+      <path d="M -20 -172 Q -18 -110 -15 -55"/>
+      <path d="M 20 -172 Q 18 -110 15 -55"/>
+      <path d="M 60 -170 Q 58 -110 55 -55"/>
+      <path d="M 100 -155 Q 95 -100 92 -55"/>
+    </g>
+
+    <!-- Folded leg - half-lotus -->
+    <!-- Knee outline -->
+    <path d="M -130 -45 Q -140 -30 -130 -10 Q -100 5 -60 -5 L -60 -50 Z" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.8"/>
+    <!-- Foot resting on pendant thigh -->
+    <ellipse cx="-100" cy="-5" rx="35" ry="14" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.8"/>
+    <!-- Toes -->
+    <g stroke="url(#darkInk)" stroke-width="0.4" fill="url(#marble)">
+      <circle cx="-130" cy="-5" r="4"/>
+      <circle cx="-124" cy="-8" r="3.5"/>
+      <circle cx="-118" cy="-10" r="3"/>
+      <circle cx="-112" cy="-11" r="3"/>
+      <circle cx="-106" cy="-12" r="2.8"/>
+    </g>
+
+    <!-- Pendant leg -->
+    <path d="M 20 -50 Q 15 30 25 120 L 75 120 Q 75 30 70 -50 Z" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.8"/>
+    <!-- Other pendant leg (partially visible) -->
+    <path d="M -60 -50 Q -65 30 -55 80 L -20 80 Q -25 30 -20 -50 Z" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.8" opacity="0.95"/>
+
+    <!-- Ankle jewelry on pendant foot -->
+    <ellipse cx="50" cy="118" rx="28" ry="6" fill="none" stroke="url(#darkInk)" stroke-width="0.8" opacity="0.6"/>
+    <circle cx="50" cy="118" r="2" fill="url(#darkInk)" opacity="0.5"/>
+
+    <!-- Foot (pendant) -->
+    <ellipse cx="50" cy="138" rx="28" ry="10" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.7"/>
+
+    <!-- Lotus pedestal under both -->
+    <g>
+      <ellipse cx="0" cy="175" rx="220" ry="24" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="1"/>
+      <g fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.7">
+        <path d="M -200 175 Q -180 155 -150 175 Z"/>
+        <path d="M -150 175 Q -120 153 -90 175 Z"/>
+        <path d="M -90 175 Q -60 152 -30 175 Z"/>
+        <path d="M -30 175 Q 0 150 30 175 Z"/>
+        <path d="M 30 175 Q 60 152 90 175 Z"/>
+        <path d="M 90 175 Q 120 153 150 175 Z"/>
+        <path d="M 150 175 Q 180 155 200 175 Z"/>
+      </g>
+      <!-- Lower rim -->
+      <ellipse cx="0" cy="198" rx="220" ry="14" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.7"/>
+      <!-- Secondary row of petals -->
+      <g stroke="url(#darkInk)" stroke-width="0.5" fill="none" opacity="0.6">
+        <path d="M -200 200 Q -170 215 -140 200"/>
+        <path d="M -140 200 Q -110 218 -80 200"/>
+        <path d="M -80 200 Q -50 218 -20 200"/>
+        <path d="M -20 200 Q 10 218 40 200"/>
+        <path d="M 40 200 Q 70 218 100 200"/>
+        <path d="M 100 200 Q 130 218 160 200"/>
+        <path d="M 160 200 Q 190 215 200 200"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="16" fill="url(#darkInk)" letter-spacing="3">半跏坐姿・蓮花臺座細部</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#darkInk)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#darkInk)" letter-spacing="1.5" opacity="0.85">NMTH · 03</text>
+  </g>
+</svg>

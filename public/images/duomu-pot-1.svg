@@ -1,0 +1,154 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#E9C763"/>
+      <stop offset="50%" stop-color="#B78618"/>
+      <stop offset="100%" stop-color="#6B4A08"/>
+    </linearGradient>
+    <linearGradient id="goldBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F9E8A8"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8B6914"/>
+    </linearGradient>
+    <linearGradient id="enamelBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3E7AB0"/>
+      <stop offset="100%" stop-color="#1D466E"/>
+    </linearGradient>
+    <linearGradient id="enamelGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5FAA5C"/>
+      <stop offset="100%" stop-color="#2D6A2E"/>
+    </linearGradient>
+    <linearGradient id="enamelRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D94F3E"/>
+      <stop offset="100%" stop-color="#8E2317"/>
+    </linearGradient>
+    <pattern id="goldDot" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="0.6" fill="#FFF3C4" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#goldBg)"/>
+  <rect width="800" height="600" fill="url(#goldDot)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#4A2F06" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="#4A2F06" stroke-width="0.6" opacity="0.55"/>
+  <g stroke="#4A2F06" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- DUOMU POT silhouette -->
+  <g transform="translate(400, 340)">
+    <!-- Foot -->
+    <ellipse cx="0" cy="180" rx="70" ry="12" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="1"/>
+    <rect x="-68" y="164" width="136" height="20" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="0.8"/>
+    <!-- Foot band enamel -->
+    <rect x="-64" y="168" width="128" height="12" fill="url(#enamelBlue)" stroke="#4A2F06" stroke-width="0.3"/>
+    <g fill="#D4AF37">
+      <circle cx="-48" cy="174" r="2.5"/>
+      <circle cx="-24" cy="174" r="2.5"/>
+      <circle cx="0" cy="174" r="2.5"/>
+      <circle cx="24" cy="174" r="2.5"/>
+      <circle cx="48" cy="174" r="2.5"/>
+    </g>
+
+    <!-- Main cylindrical body -->
+    <rect x="-80" y="-100" width="160" height="265" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="1.5"/>
+
+    <!-- Upper hoop band (enamel) -->
+    <rect x="-80" y="-100" width="160" height="25" fill="url(#enamelBlue)" stroke="#4A2F06" stroke-width="0.8"/>
+    <!-- Enamel lotus scroll in upper band -->
+    <g fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.9">
+      <path d="M -75 -87 Q -65 -95 -55 -87 Q -45 -80 -35 -87"/>
+      <path d="M -35 -87 Q -25 -95 -15 -87 Q -5 -80 5 -87"/>
+      <path d="M 5 -87 Q 15 -95 25 -87 Q 35 -80 45 -87"/>
+      <path d="M 45 -87 Q 55 -95 65 -87 Q 72 -80 75 -87"/>
+    </g>
+    <g fill="url(#enamelRed)">
+      <circle cx="-55" cy="-87" r="2.5"/>
+      <circle cx="-15" cy="-87" r="2.5"/>
+      <circle cx="25" cy="-87" r="2.5"/>
+      <circle cx="65" cy="-87" r="2.5"/>
+    </g>
+
+    <!-- Middle decorative band -->
+    <rect x="-80" y="-30" width="160" height="80" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="0.5"/>
+    <!-- Lotus roundels -->
+    <g>
+      <circle cx="-45" cy="10" r="18" fill="url(#enamelBlue)" stroke="#D4AF37" stroke-width="1"/>
+      <circle cx="45" cy="10" r="18" fill="url(#enamelBlue)" stroke="#D4AF37" stroke-width="1"/>
+      <!-- Lotus petals (small) -->
+      <g fill="url(#enamelRed)" stroke="#D4AF37" stroke-width="0.3">
+        <circle cx="-45" cy="10" r="8"/>
+        <circle cx="45" cy="10" r="8"/>
+      </g>
+      <g fill="#F9E8A8">
+        <circle cx="-45" cy="10" r="3"/>
+        <circle cx="45" cy="10" r="3"/>
+      </g>
+      <!-- Connecting scroll between roundels -->
+      <g stroke="#D4AF37" stroke-width="1" fill="none">
+        <path d="M -27 10 Q 0 -5 27 10"/>
+        <path d="M -27 10 Q 0 25 27 10"/>
+      </g>
+    </g>
+
+    <!-- Lower hoop band -->
+    <rect x="-80" y="140" width="160" height="24" fill="url(#enamelBlue)" stroke="#4A2F06" stroke-width="0.8"/>
+    <g fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.9">
+      <path d="M -75 152 Q -65 144 -55 152 Q -45 158 -35 152"/>
+      <path d="M -35 152 Q -25 144 -15 152 Q -5 158 5 152"/>
+      <path d="M 5 152 Q 15 144 25 152 Q 35 158 45 152"/>
+      <path d="M 45 152 Q 55 144 65 152 Q 72 158 75 152"/>
+    </g>
+    <g fill="url(#enamelGreen)">
+      <circle cx="-55" cy="152" r="2.5"/>
+      <circle cx="-15" cy="152" r="2.5"/>
+      <circle cx="25" cy="152" r="2.5"/>
+      <circle cx="65" cy="152" r="2.5"/>
+    </g>
+
+    <!-- Monster-head SPOUT (left side) -->
+    <g transform="translate(-80, -55)">
+      <path d="M 0 0 L -55 -18 L -78 -2 L -72 18 Q -50 25 -20 20 Q -5 15 0 5 Z" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="1.2"/>
+      <!-- Makara / dragon features on spout -->
+      <ellipse cx="-55" cy="0" rx="15" ry="10" fill="url(#enamelRed)" stroke="#4A2F06" stroke-width="0.6"/>
+      <circle cx="-55" cy="-2" r="3" fill="#4A2F06"/>
+      <path d="M -72 -2 Q -76 -12 -65 -14" fill="none" stroke="#4A2F06" stroke-width="1"/>
+      <path d="M -72 10 Q -76 18 -65 18" fill="none" stroke="#4A2F06" stroke-width="1"/>
+      <!-- Spout opening -->
+      <ellipse cx="-78" cy="0" rx="4" ry="6" fill="#4A2F06"/>
+    </g>
+
+    <!-- Handle (right side — dragon form) -->
+    <g>
+      <path d="M 80 -55 Q 150 -40 145 30 Q 135 100 85 115" fill="none" stroke="url(#goldBody)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 80 -55 Q 150 -40 145 30 Q 135 100 85 115" fill="none" stroke="#4A2F06" stroke-width="1.5" fill-opacity="0"/>
+      <!-- Handle dragon head (top) -->
+      <circle cx="82" cy="-55" r="10" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="0.8"/>
+      <circle cx="86" cy="-58" r="1.8" fill="#4A2F06"/>
+    </g>
+
+    <!-- LID -->
+    <g transform="translate(0, -110)">
+      <ellipse cx="0" cy="0" rx="75" ry="10" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="1"/>
+      <path d="M -65 -3 Q 0 -45 65 -3 Z" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="1"/>
+      <!-- Band on dome -->
+      <path d="M -50 -28 Q 0 -18 50 -28" fill="none" stroke="url(#enamelBlue)" stroke-width="3"/>
+      <!-- Knob -->
+      <circle cx="0" cy="-42" r="8" fill="url(#enamelRed)" stroke="#4A2F06" stroke-width="0.8"/>
+      <circle cx="0" cy="-42" r="4" fill="#D4AF37"/>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="18" fill="#4A2F06" letter-spacing="3">金胎掐絲琺瑯多穆壺</text>
+  <text x="400" y="148" text-anchor="middle" font-family="serif" font-size="13" fill="#4A2F06" letter-spacing="2" opacity="0.85">清・乾隆 (1736–1795)</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="#4A2F06" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="#4A2F06" letter-spacing="1.5" opacity="0.9">NMTH · 01</text>
+  </g>
+</svg>

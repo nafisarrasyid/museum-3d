@@ -1,0 +1,162 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="jarBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#E9C763"/>
+      <stop offset="50%" stop-color="#B78618"/>
+      <stop offset="100%" stop-color="#5A3F07"/>
+    </linearGradient>
+    <linearGradient id="goldBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDEFB8"/>
+      <stop offset="40%" stop-color="#E3BE4E"/>
+      <stop offset="100%" stop-color="#8B6914"/>
+    </linearGradient>
+    <radialGradient id="gemRuby" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FF7E7E"/>
+      <stop offset="50%" stop-color="#C0322A"/>
+      <stop offset="100%" stop-color="#6B1008"/>
+    </radialGradient>
+    <radialGradient id="gemSapphire" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#6F9EDB"/>
+      <stop offset="50%" stop-color="#1F3E86"/>
+      <stop offset="100%" stop-color="#0A1A4A"/>
+    </radialGradient>
+    <radialGradient id="gemEmerald" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#7FDB94"/>
+      <stop offset="50%" stop-color="#1F7A45"/>
+      <stop offset="100%" stop-color="#0A3818"/>
+    </radialGradient>
+    <radialGradient id="gemTurquoise" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#7ED0D5"/>
+      <stop offset="100%" stop-color="#1A6670"/>
+    </radialGradient>
+    <radialGradient id="gemPearl" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#F3EEDB"/>
+      <stop offset="100%" stop-color="#B5A884"/>
+    </radialGradient>
+    <pattern id="goldDot" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="0.6" fill="#FFF3C4" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#jarBg)"/>
+  <rect width="800" height="600" fill="url(#goldDot)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#4A2F06" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="#4A2F06" stroke-width="0.6" opacity="0.55"/>
+  <g stroke="#4A2F06" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <g transform="translate(400, 340)">
+    <!-- Foot ring -->
+    <ellipse cx="0" cy="200" rx="90" ry="16" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="1.2"/>
+    <path d="M -88 195 L -88 180 L 88 180 L 88 195" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="1"/>
+    <!-- Small gems along foot -->
+    <g>
+      <circle cx="-60" cy="188" r="5" fill="url(#gemRuby)" stroke="#4A2F06" stroke-width="0.4"/>
+      <circle cx="-20" cy="188" r="5" fill="url(#gemSapphire)" stroke="#4A2F06" stroke-width="0.4"/>
+      <circle cx="20" cy="188" r="5" fill="url(#gemEmerald)" stroke="#4A2F06" stroke-width="0.4"/>
+      <circle cx="60" cy="188" r="5" fill="url(#gemTurquoise)" stroke="#4A2F06" stroke-width="0.4"/>
+    </g>
+
+    <!-- Jar body — ovoid lidded jar -->
+    <path d="M -130 -60 Q -150 -10 -140 80 Q -130 150 -90 180 L 90 180 Q 130 150 140 80 Q 150 -10 130 -60 Z"
+          fill="url(#goldBody)" stroke="#4A2F06" stroke-width="2"/>
+
+    <!-- Upper shoulder band -->
+    <path d="M -130 -60 Q 0 -40 130 -60 L 135 -25 Q 0 -5 -135 -25 Z"
+          fill="url(#goldBody)" stroke="#4A2F06" stroke-width="1"/>
+    <g stroke="#4A2F06" stroke-width="0.5" opacity="0.5" fill="none">
+      <path d="M -130 -45 Q 0 -25 130 -45"/>
+    </g>
+
+    <!-- GEMSTONES scattered on body in diamond grid -->
+    <!-- Row 1 — small stones -->
+    <g>
+      <circle cx="-85" cy="0" r="10" fill="url(#gemRuby)" stroke="#4A2F06" stroke-width="0.6"/>
+      <circle cx="-85" cy="0" r="4" fill="#FFFFFF" opacity="0.5"/>
+      <circle cx="-28" cy="-5" r="10" fill="url(#gemEmerald)" stroke="#4A2F06" stroke-width="0.6"/>
+      <circle cx="-28" cy="-5" r="4" fill="#FFFFFF" opacity="0.5"/>
+      <circle cx="28" cy="-5" r="10" fill="url(#gemSapphire)" stroke="#4A2F06" stroke-width="0.6"/>
+      <circle cx="28" cy="-5" r="4" fill="#FFFFFF" opacity="0.5"/>
+      <circle cx="85" cy="0" r="10" fill="url(#gemRuby)" stroke="#4A2F06" stroke-width="0.6"/>
+      <circle cx="85" cy="0" r="4" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+    <!-- Row 2 — large central gem -->
+    <g>
+      <!-- Large central cabochon -->
+      <ellipse cx="0" cy="50" rx="30" ry="22" fill="url(#gemRuby)" stroke="#4A2F06" stroke-width="1"/>
+      <!-- Setting petals -->
+      <g fill="url(#goldBody)" stroke="#4A2F06" stroke-width="0.6">
+        <path d="M 0 25 L -7 15 L 7 15 Z"/>
+        <path d="M 30 50 L 40 43 L 40 57 Z"/>
+        <path d="M 0 75 L -7 85 L 7 85 Z"/>
+        <path d="M -30 50 L -40 43 L -40 57 Z"/>
+      </g>
+      <circle cx="-10" cy="40" r="8" fill="#FFFFFF" opacity="0.4"/>
+    </g>
+    <!-- Row 3 — more gems around -->
+    <g>
+      <circle cx="-90" cy="95" r="9" fill="url(#gemSapphire)" stroke="#4A2F06" stroke-width="0.5"/>
+      <circle cx="-90" cy="95" r="3" fill="#FFFFFF" opacity="0.5"/>
+      <circle cx="-55" cy="115" r="8" fill="url(#gemPearl)" stroke="#4A2F06" stroke-width="0.4"/>
+      <circle cx="55" cy="115" r="8" fill="url(#gemPearl)" stroke="#4A2F06" stroke-width="0.4"/>
+      <circle cx="90" cy="95" r="9" fill="url(#gemEmerald)" stroke="#4A2F06" stroke-width="0.5"/>
+      <circle cx="90" cy="95" r="3" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+    <!-- Row 4 near base -->
+    <g>
+      <circle cx="-65" cy="155" r="7" fill="url(#gemTurquoise)" stroke="#4A2F06" stroke-width="0.4"/>
+      <circle cx="0" cy="160" r="8" fill="url(#gemRuby)" stroke="#4A2F06" stroke-width="0.5"/>
+      <circle cx="65" cy="155" r="7" fill="url(#gemTurquoise)" stroke="#4A2F06" stroke-width="0.4"/>
+    </g>
+
+    <!-- Gold filigree scrolls between gems -->
+    <g stroke="#4A2F06" stroke-width="0.5" fill="none" opacity="0.55">
+      <path d="M -85 0 Q -60 20 -28 -5"/>
+      <path d="M 28 -5 Q 55 20 85 0"/>
+      <path d="M -85 0 Q -90 50 -90 95"/>
+      <path d="M 85 0 Q 90 50 90 95"/>
+    </g>
+
+    <!-- LID -->
+    <g transform="translate(0, -80)">
+      <!-- Flanged rim -->
+      <ellipse cx="0" cy="10" rx="130" ry="14" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="1.4"/>
+      <!-- Dome -->
+      <path d="M -110 8 Q 0 -90 110 8 Z" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="1.5"/>
+      <!-- Gem-studded rim -->
+      <g>
+        <circle cx="-90" cy="10" r="5" fill="url(#gemRuby)" stroke="#4A2F06" stroke-width="0.4"/>
+        <circle cx="-45" cy="10" r="5" fill="url(#gemEmerald)" stroke="#4A2F06" stroke-width="0.4"/>
+        <circle cx="0" cy="10" r="5" fill="url(#gemSapphire)" stroke="#4A2F06" stroke-width="0.4"/>
+        <circle cx="45" cy="10" r="5" fill="url(#gemEmerald)" stroke="#4A2F06" stroke-width="0.4"/>
+        <circle cx="90" cy="10" r="5" fill="url(#gemRuby)" stroke="#4A2F06" stroke-width="0.4"/>
+      </g>
+      <!-- Dome mid band -->
+      <path d="M -70 -30 Q 0 -50 70 -30" fill="none" stroke="#4A2F06" stroke-width="0.8"/>
+      <g>
+        <circle cx="-45" cy="-37" r="4" fill="url(#gemTurquoise)" stroke="#4A2F06" stroke-width="0.3"/>
+        <circle cx="0" cy="-45" r="5" fill="url(#gemRuby)" stroke="#4A2F06" stroke-width="0.3"/>
+        <circle cx="45" cy="-37" r="4" fill="url(#gemTurquoise)" stroke="#4A2F06" stroke-width="0.3"/>
+      </g>
+      <!-- Finial -->
+      <circle cx="0" cy="-85" r="10" fill="url(#gemPearl)" stroke="#4A2F06" stroke-width="0.8"/>
+      <circle cx="-3" cy="-88" r="3" fill="#FFFFFF" opacity="0.65"/>
+      <path d="M -5 -75 L 5 -75 L 0 -72 Z" fill="url(#goldBody)" stroke="#4A2F06" stroke-width="0.5"/>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="18" fill="#4A2F06" letter-spacing="3">金嵌寶石大蓋罐</text>
+  <text x="400" y="148" text-anchor="middle" font-family="serif" font-size="13" fill="#4A2F06" letter-spacing="2" opacity="0.85">清 (1644–1912)</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="#4A2F06" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="#4A2F06" letter-spacing="1.5" opacity="0.9">NMTH · 01</text>
+  </g>
+</svg>

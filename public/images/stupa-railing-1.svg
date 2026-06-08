@@ -1,0 +1,116 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sandBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#C67A4A"/>
+      <stop offset="50%" stop-color="#9B5632"/>
+      <stop offset="100%" stop-color="#6B3818"/>
+    </linearGradient>
+    <linearGradient id="sandStone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D8915A"/>
+      <stop offset="100%" stop-color="#8B4A22"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5DEB3"/>
+      <stop offset="100%" stop-color="#C9A478"/>
+    </linearGradient>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="0.6" fill="#6B3818" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sandBg)"/>
+  <rect width="800" height="600" fill="url(#grain)"/>
+
+  <!-- Frame -->
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#cream)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#cream)" stroke-width="0.6" opacity="0.6"/>
+  <g stroke="url(#cream)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- Railing stone block -->
+  <rect x="150" y="130" width="500" height="380" fill="url(#sandStone)" stroke="url(#cream)" stroke-width="1.5"/>
+  <!-- Top & bottom molding -->
+  <rect x="150" y="130" width="500" height="22" fill="#A86132" stroke="url(#cream)" stroke-width="0.6"/>
+  <rect x="150" y="488" width="500" height="22" fill="#A86132" stroke="url(#cream)" stroke-width="0.6"/>
+
+  <!-- Dividing pilaster -->
+  <line x1="400" y1="152" x2="400" y2="488" stroke="#5A2E12" stroke-width="2" opacity="0.6"/>
+
+  <!-- LEFT Yakṣī -->
+  <g transform="translate(275, 330)">
+    <!-- Tree trunk -->
+    <path d="M 65 -150 Q 60 -50 70 80 Q 72 120 65 150" fill="none" stroke="#5A2E12" stroke-width="6" opacity="0.85"/>
+    <!-- Tree foliage -->
+    <g fill="#8B4A22" opacity="0.8" stroke="#5A2E12" stroke-width="0.6">
+      <circle cx="50" cy="-155" r="28"/>
+      <circle cx="85" cy="-165" r="24"/>
+      <circle cx="65" cy="-185" r="22"/>
+      <circle cx="45" cy="-130" r="18"/>
+    </g>
+    <!-- Flowers -->
+    <g fill="url(#cream)">
+      <circle cx="55" cy="-170" r="3"/>
+      <circle cx="75" cy="-150" r="3"/>
+      <circle cx="40" cy="-145" r="2.5"/>
+    </g>
+
+    <!-- Yakṣī body — tribhanga S-curve -->
+    <!-- Head -->
+    <ellipse cx="-15" cy="-125" rx="18" ry="22" fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8"/>
+    <!-- Hair bun -->
+    <path d="M -25 -142 Q -15 -155 -5 -142 Q -10 -148 -15 -150 Q -20 -148 -25 -142 Z" fill="#5A2E12"/>
+    <!-- Neck + torso -->
+    <path d="M -20 -105 Q -15 -85 -5 -70 L 0 -10 Q -5 0 -15 -5 Q -30 -10 -30 -40 Q -35 -70 -25 -100 Z" fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8"/>
+    <!-- Hips/skirt with S-curve -->
+    <path d="M -30 -10 Q -50 30 -40 80 L 0 110 Q 30 80 25 30 Q 20 5 0 -10 Z" fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8"/>
+    <!-- Legs -->
+    <path d="M -25 95 Q -30 130 -30 150 L -8 150 Q -5 125 -5 105 Z" fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8"/>
+    <path d="M 5 105 Q 10 135 15 150 L 32 150 Q 30 125 25 95 Z" fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8"/>
+    <!-- Right arm reaching up to tree -->
+    <path d="M -10 -85 Q 25 -100 50 -130 Q 55 -140 60 -148" fill="none" stroke="#D88E5C" stroke-width="10" stroke-linecap="round"/>
+    <!-- Left arm down -->
+    <path d="M -25 -70 Q -40 -40 -45 -10" fill="none" stroke="#D88E5C" stroke-width="9" stroke-linecap="round"/>
+    <!-- Jewelry — girdle -->
+    <ellipse cx="-5" cy="0" rx="28" ry="6" fill="none" stroke="url(#cream)" stroke-width="1.2"/>
+    <!-- Necklaces -->
+    <path d="M -18 -75 Q -5 -65 8 -75" fill="none" stroke="url(#cream)" stroke-width="1"/>
+    <path d="M -20 -82 Q -5 -72 10 -82" fill="none" stroke="url(#cream)" stroke-width="1"/>
+  </g>
+
+  <!-- RIGHT Yakṣī (mirrored) -->
+  <g transform="translate(525, 330) scale(-1, 1)">
+    <path d="M 65 -150 Q 60 -50 70 80 Q 72 120 65 150" fill="none" stroke="#5A2E12" stroke-width="6" opacity="0.85"/>
+    <g fill="#8B4A22" opacity="0.8" stroke="#5A2E12" stroke-width="0.6">
+      <circle cx="50" cy="-155" r="28"/>
+      <circle cx="85" cy="-165" r="24"/>
+      <circle cx="65" cy="-185" r="22"/>
+      <circle cx="45" cy="-130" r="18"/>
+    </g>
+    <g fill="url(#cream)">
+      <circle cx="55" cy="-170" r="3"/>
+      <circle cx="75" cy="-150" r="3"/>
+      <circle cx="40" cy="-145" r="2.5"/>
+    </g>
+    <ellipse cx="-15" cy="-125" rx="18" ry="22" fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8"/>
+    <path d="M -25 -142 Q -15 -155 -5 -142 Q -10 -148 -15 -150 Q -20 -148 -25 -142 Z" fill="#5A2E12"/>
+    <path d="M -20 -105 Q -15 -85 -5 -70 L 0 -10 Q -5 0 -15 -5 Q -30 -10 -30 -40 Q -35 -70 -25 -100 Z" fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8"/>
+    <path d="M -30 -10 Q -50 30 -40 80 L 0 110 Q 30 80 25 30 Q 20 5 0 -10 Z" fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8"/>
+    <path d="M -25 95 Q -30 130 -30 150 L -8 150 Q -5 125 -5 105 Z" fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8"/>
+    <path d="M 5 105 Q 10 135 15 150 L 32 150 Q 30 125 25 95 Z" fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8"/>
+    <path d="M -10 -85 Q 25 -100 50 -130 Q 55 -140 60 -148" fill="none" stroke="#D88E5C" stroke-width="10" stroke-linecap="round"/>
+    <path d="M -25 -70 Q -40 -40 -45 -10" fill="none" stroke="#D88E5C" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="-5" cy="0" rx="28" ry="6" fill="none" stroke="url(#cream)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="18" fill="url(#cream)" letter-spacing="3">塔欄楯・藥叉娑羅攀枝</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#cream)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#cream)" letter-spacing="1.5" opacity="0.85">NMTH · 01</text>
+  </g>
+</svg>

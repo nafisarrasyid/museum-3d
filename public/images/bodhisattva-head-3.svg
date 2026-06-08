@@ -1,0 +1,154 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="schistBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#7A8593"/>
+      <stop offset="50%" stop-color="#4A5460"/>
+      <stop offset="100%" stop-color="#242A32"/>
+    </linearGradient>
+    <linearGradient id="schist" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9AA4B1"/>
+      <stop offset="60%" stop-color="#606B78"/>
+      <stop offset="100%" stop-color="#353D46"/>
+    </linearGradient>
+    <linearGradient id="schistLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B5BDC8"/>
+      <stop offset="100%" stop-color="#7A8593"/>
+    </linearGradient>
+    <linearGradient id="paleInk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7DDE5"/>
+      <stop offset="100%" stop-color="#8A94A1"/>
+    </linearGradient>
+    <pattern id="schistGrain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="0.5" fill="#1C222A" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#schistBg)"/>
+  <rect width="800" height="600" fill="url(#schistGrain)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#paleInk)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#paleInk)" stroke-width="0.6" opacity="0.55"/>
+  <g stroke="url(#paleInk)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- TURBAN JEWEL ORNAMENT close-up -->
+  <g transform="translate(400, 310)">
+    <circle r="210" fill="none" stroke="url(#paleInk)" stroke-width="2"/>
+    <circle r="198" fill="none" stroke="url(#paleInk)" stroke-width="0.6" opacity="0.6"/>
+    <circle r="170" fill="none" stroke="url(#paleInk)" stroke-width="0.5" opacity="0.4" stroke-dasharray="4,2"/>
+
+    <!-- Turban cloth folds surrounding (background) -->
+    <g fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.8">
+      <path d="M -190 0
+               Q -180 -80 -120 -130
+               Q -60 -155 0 -150
+               Q 60 -155 120 -130
+               Q 180 -80 190 0
+               Q 180 80 130 130
+               Q 70 155 0 150
+               Q -70 155 -130 130
+               Q -180 80 -190 0 Z"
+            opacity="0.5"/>
+    </g>
+    <g stroke="#1C222A" stroke-width="0.7" fill="none" opacity="0.55">
+      <path d="M -180 -30 Q -160 -90 -100 -125"/>
+      <path d="M -140 -60 Q -110 -110 -60 -140"/>
+      <path d="M -90 -80 Q -55 -125 0 -140"/>
+      <path d="M -30 -100 Q 5 -135 60 -135"/>
+      <path d="M 30 -100 Q 65 -125 110 -115"/>
+      <path d="M 80 -90 Q 120 -100 160 -70"/>
+      <path d="M -180 30 Q -160 90 -100 125"/>
+      <path d="M -140 60 Q -110 110 -60 140"/>
+      <path d="M -90 80 Q -55 125 0 140"/>
+      <path d="M -30 100 Q 5 135 60 135"/>
+      <path d="M 30 100 Q 65 125 110 115"/>
+      <path d="M 80 90 Q 120 100 160 70"/>
+    </g>
+
+    <!-- CENTRAL JEWEL ORNAMENT -->
+    <g>
+      <!-- Outer jeweled frame - elliptical stamped metal -->
+      <ellipse cx="0" cy="0" rx="105" ry="75" fill="url(#schistLight)" stroke="#1C222A" stroke-width="2"/>
+      <ellipse cx="0" cy="0" rx="96" ry="66" fill="url(#schistBg)" stroke="#1C222A" stroke-width="0.8"/>
+
+      <!-- Beading border -->
+      <g fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.4">
+        <circle cx="0" cy="-70" r="3"/>
+        <circle cx="40" cy="-60" r="3"/>
+        <circle cx="73" cy="-40" r="3"/>
+        <circle cx="92" cy="0" r="3"/>
+        <circle cx="73" cy="40" r="3"/>
+        <circle cx="40" cy="60" r="3"/>
+        <circle cx="0" cy="70" r="3"/>
+        <circle cx="-40" cy="60" r="3"/>
+        <circle cx="-73" cy="40" r="3"/>
+        <circle cx="-92" cy="0" r="3"/>
+        <circle cx="-73" cy="-40" r="3"/>
+        <circle cx="-40" cy="-60" r="3"/>
+      </g>
+
+      <!-- Lotus-medallion rosette in center -->
+      <g>
+        <circle cx="0" cy="0" r="55" fill="url(#schist)" stroke="#1C222A" stroke-width="1"/>
+        <!-- Petals radiating -->
+        <g fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.6">
+          <path d="M 0 -52 Q 12 -30 0 -20 Q -12 -30 0 -52 Z"/>
+          <path d="M 37 -37 Q 28 -20 12 -14 Q 18 -30 37 -37 Z"/>
+          <path d="M 52 0 Q 30 12 20 0 Q 30 -12 52 0 Z"/>
+          <path d="M 37 37 Q 28 20 12 14 Q 18 30 37 37 Z"/>
+          <path d="M 0 52 Q 12 30 0 20 Q -12 30 0 52 Z"/>
+          <path d="M -37 37 Q -28 20 -12 14 Q -18 30 -37 37 Z"/>
+          <path d="M -52 0 Q -30 12 -20 0 Q -30 -12 -52 0 Z"/>
+          <path d="M -37 -37 Q -28 -20 -12 -14 Q -18 -30 -37 -37 Z"/>
+        </g>
+        <!-- Central boss -->
+        <circle cx="0" cy="0" r="14" fill="url(#schistBg)" stroke="#1C222A" stroke-width="1"/>
+        <circle cx="0" cy="0" r="8" fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.6"/>
+        <circle cx="0" cy="0" r="3" fill="#1C222A" opacity="0.7"/>
+        <!-- Highlight -->
+        <ellipse cx="-2" cy="-2" rx="3" ry="3" fill="url(#paleInk)" opacity="0.45"/>
+      </g>
+    </g>
+
+    <!-- Flanking subsidiary ornaments -->
+    <g>
+      <!-- Left -->
+      <g transform="translate(-150, 0)">
+        <circle r="18" fill="url(#schistLight)" stroke="#1C222A" stroke-width="1"/>
+        <circle r="12" fill="url(#schistBg)" stroke="#1C222A" stroke-width="0.5"/>
+        <circle r="5" fill="url(#schistLight)"/>
+        <circle r="2" fill="#1C222A" opacity="0.7"/>
+      </g>
+      <!-- Right -->
+      <g transform="translate(150, 0)">
+        <circle r="18" fill="url(#schistLight)" stroke="#1C222A" stroke-width="1"/>
+        <circle r="12" fill="url(#schistBg)" stroke="#1C222A" stroke-width="0.5"/>
+        <circle r="5" fill="url(#schistLight)"/>
+        <circle r="2" fill="#1C222A" opacity="0.7"/>
+      </g>
+      <!-- Connecting bands -->
+      <path d="M -105 0 Q -125 -6 -132 0 Q -125 6 -105 0" fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.6"/>
+      <path d="M 105 0 Q 125 -6 132 0 Q 125 6 105 0" fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.6"/>
+    </g>
+
+    <!-- Upper crest plume -->
+    <g transform="translate(0, -100)">
+      <path d="M -20 0 Q -5 -35 0 -45 Q 5 -35 20 0" fill="url(#schistLight)" stroke="#1C222A" stroke-width="1"/>
+      <path d="M -10 -8 L 0 -25 L 10 -8" fill="none" stroke="#1C222A" stroke-width="0.6" opacity="0.6"/>
+      <circle cx="0" cy="-30" r="5" fill="url(#schistBg)" stroke="#1C222A" stroke-width="0.6"/>
+      <circle cx="0" cy="-30" r="2" fill="#1C222A" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="16" fill="url(#paleInk)" letter-spacing="3">頭巾寶珠飾・中央紋飾特寫</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#paleInk)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#paleInk)" letter-spacing="1.5" opacity="0.85">NMTH · 03</text>
+  </g>
+</svg>

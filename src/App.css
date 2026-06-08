@@ -1,0 +1,52 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(165deg, #0e1028 0%, #12142e 30%, #161040 60%, #1a1245 100%);
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animated ambient glow blobs */
+.app::before,
+.app::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(130px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.12;
+}
+
+.app::before {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, #3b5eda 0%, #6c3bda 40%, transparent 75%);
+  top: -250px;
+  right: -200px;
+  animation: ambientFloat1 18s ease-in-out infinite;
+}
+
+.app::after {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #7c3aed 0%, #3b5eda 40%, transparent 75%);
+  bottom: 15%;
+  left: -200px;
+  animation: ambientFloat2 22s ease-in-out infinite;
+}
+
+@keyframes ambientFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-80px, 100px) scale(1.1); }
+  66% { transform: translate(60px, -50px) scale(0.9); }
+}
+
+@keyframes ambientFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(100px, -80px) scale(1.15); }
+  66% { transform: translate(-60px, 60px) scale(0.85); }
+}

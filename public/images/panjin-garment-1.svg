@@ -1,0 +1,147 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="redBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#B82A2E"/>
+      <stop offset="50%" stop-color="#8B1A1A"/>
+      <stop offset="100%" stop-color="#5A0E10"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9E8A8"/>
+      <stop offset="45%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8B6914"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F5F5"/>
+      <stop offset="50%" stop-color="#BFBFBF"/>
+      <stop offset="100%" stop-color="#787878"/>
+    </linearGradient>
+    <pattern id="silkGrain" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="0.8" fill="#D4AF37" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#redBg)"/>
+  <rect width="800" height="600" fill="url(#silkGrain)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#gold)" stroke-width="0.6" opacity="0.6"/>
+  <g stroke="url(#gold)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- GARMENT - Single-piece jacket form (different from the two-piece qungua) -->
+  <g transform="translate(400, 355)">
+    <!-- Neckline / collar -->
+    <path d="M -45 -185 Q 0 -200 45 -185 L 55 -155 Q 0 -170 -55 -155 Z" fill="#4A0E0E" stroke="url(#gold)" stroke-width="1"/>
+
+    <!-- Main garment body (jacket) -->
+    <path d="M -80 -155 L 80 -155 L 105 -115 L 130 -30 L 125 90 L 110 175 L -110 175 L -125 90 L -130 -30 L -105 -115 Z"
+          fill="#8B1A1A" stroke="url(#gold)" stroke-width="1.5"/>
+
+    <!-- Large sleeves -->
+    <path d="M -105 -115 L -220 -90 L -245 30 L -200 60 L -130 -30 Z" fill="#8B1A1A" stroke="url(#gold)" stroke-width="1.4"/>
+    <path d="M 105 -115 L 220 -90 L 245 30 L 200 60 L 130 -30 Z" fill="#8B1A1A" stroke="url(#gold)" stroke-width="1.4"/>
+    <!-- Sleeve cuff bands -->
+    <path d="M -220 -90 L -245 30 L -228 35 L -205 -85 Z" fill="url(#gold)" opacity="0.85"/>
+    <path d="M 220 -90 L 245 30 L 228 35 L 205 -85 Z" fill="url(#gold)" opacity="0.85"/>
+
+    <!-- Central placket -->
+    <line x1="0" y1="-155" x2="0" y2="175" stroke="url(#gold)" stroke-width="1" opacity="0.7"/>
+    <!-- Closure knots -->
+    <g fill="url(#gold)">
+      <circle cx="0" cy="-125" r="4"/>
+      <circle cx="0" cy="-85" r="4"/>
+      <circle cx="0" cy="-45" r="4"/>
+      <circle cx="0" cy="-5" r="4"/>
+      <circle cx="0" cy="35" r="4"/>
+    </g>
+
+    <!-- LARGE DRAGON on left panel in pan-jin style (silver+gold) -->
+    <g>
+      <!-- Dragon body -->
+      <g fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round">
+        <path d="M -110 -100 Q -70 -80 -30 -90 Q -15 -80 -45 -60"/>
+        <path d="M -110 -100 Q -115 -60 -85 -40 Q -55 -20 -30 -30 Q -10 -40 -20 -10"/>
+      </g>
+      <!-- Parallel silver lines (couching effect) -->
+      <g fill="none" stroke="url(#silver)" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
+        <path d="M -110 -96 Q -70 -76 -30 -86 Q -15 -76 -45 -56"/>
+        <path d="M -110 -104 Q -115 -64 -85 -44 Q -55 -24 -30 -34 Q -10 -44 -20 -14"/>
+      </g>
+      <!-- Scale dots -->
+      <g fill="url(#gold)">
+        <circle cx="-100" cy="-95" r="1.5"/>
+        <circle cx="-80" cy="-85" r="1.5"/>
+        <circle cx="-60" cy="-82" r="1.5"/>
+        <circle cx="-40" cy="-82" r="1.5"/>
+        <circle cx="-100" cy="-70" r="1.5"/>
+        <circle cx="-85" cy="-52" r="1.5"/>
+        <circle cx="-65" cy="-35" r="1.5"/>
+        <circle cx="-45" cy="-30" r="1.5"/>
+      </g>
+      <!-- Dragon head (small) -->
+      <g transform="translate(-45, -60)">
+        <path d="M 0 0 Q 8 -10 20 -6 Q 25 5 15 10 Q 5 8 0 0 Z" fill="url(#gold)"/>
+        <path d="M 2 -8 Q -4 -20 8 -24" fill="none" stroke="url(#gold)" stroke-width="0.8"/>
+      </g>
+    </g>
+
+    <!-- LARGE PHOENIX on right panel -->
+    <g>
+      <!-- Body -->
+      <ellipse cx="50" cy="-60" rx="12" ry="18" fill="none" stroke="url(#gold)" stroke-width="2"/>
+      <ellipse cx="50" cy="-60" rx="10" ry="16" fill="none" stroke="url(#silver)" stroke-width="1" opacity="0.8"/>
+      <!-- Neck + head -->
+      <path d="M 48 -75 Q 55 -105 70 -110" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="70" cy="-112" r="6" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+      <path d="M 76 -112 L 82 -110 L 76 -108" fill="url(#gold)"/>
+      <!-- Crest -->
+      <path d="M 66 -118 Q 62 -130 70 -132" fill="none" stroke="url(#gold)" stroke-width="1"/>
+      <!-- Wings - layered plumes -->
+      <g fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round">
+        <path d="M 38 -68 Q -5 -85 -40 -50"/>
+        <path d="M 40 -55 Q 5 -60 -30 -25"/>
+        <path d="M 45 -45 Q 15 -30 -20 0"/>
+        <path d="M 60 -65 Q 95 -75 115 -40"/>
+        <path d="M 62 -50 Q 100 -40 125 0"/>
+        <path d="M 60 -35 Q 90 -15 110 30"/>
+      </g>
+      <!-- Tail feathers with "eye" ornaments -->
+      <g fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round">
+        <path d="M 50 -42 Q 52 0 30 45"/>
+        <path d="M 50 -42 Q 60 0 65 60"/>
+        <path d="M 50 -42 Q 80 15 100 60"/>
+      </g>
+      <g fill="url(#gold)" opacity="0.85">
+        <circle cx="30" cy="45" r="4"/>
+        <circle cx="65" cy="60" r="4"/>
+        <circle cx="100" cy="60" r="4"/>
+      </g>
+    </g>
+
+    <!-- Central embroidered roundel (union symbol) -->
+    <g transform="translate(0, 100)">
+      <circle r="30" fill="none" stroke="url(#gold)" stroke-width="2"/>
+      <circle r="22" fill="none" stroke="url(#silver)" stroke-width="0.8" opacity="0.85"/>
+      <text y="8" text-anchor="middle" font-family="serif" font-size="28" fill="url(#gold)">囍</text>
+    </g>
+
+    <!-- Hem band with couching pattern -->
+    <rect x="-110" y="160" width="220" height="15" fill="url(#gold)" opacity="0.85"/>
+    <g stroke="#4A0E0E" stroke-width="0.6" fill="none" opacity="0.7">
+      <path d="M -100 167 L -80 167 M -70 167 L -50 167 M -40 167 L -20 167 M -10 167 L 10 167 M 20 167 L 40 167 M 50 167 L 70 167 M 80 167 L 100 167"/>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="18" fill="url(#gold)" letter-spacing="3">盤金繡龍鳳紋婚服</text>
+  <text x="400" y="148" text-anchor="middle" font-family="serif" font-size="13" fill="url(#gold)" letter-spacing="2" opacity="0.85">金銀線盤繡・絲線釘縫</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#gold)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#gold)" letter-spacing="1.5" opacity="0.85">NMTH · 01</text>
+  </g>
+</svg>

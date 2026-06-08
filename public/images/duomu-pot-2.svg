@@ -1,0 +1,139 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#E9C763"/>
+      <stop offset="50%" stop-color="#B78618"/>
+      <stop offset="100%" stop-color="#6B4A08"/>
+    </linearGradient>
+    <linearGradient id="goldBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F9E8A8"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8B6914"/>
+    </linearGradient>
+    <linearGradient id="enamelBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3E7AB0"/>
+      <stop offset="100%" stop-color="#1D466E"/>
+    </linearGradient>
+    <linearGradient id="enamelGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5FAA5C"/>
+      <stop offset="100%" stop-color="#2D6A2E"/>
+    </linearGradient>
+    <linearGradient id="enamelRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D94F3E"/>
+      <stop offset="100%" stop-color="#8E2317"/>
+    </linearGradient>
+    <linearGradient id="enamelWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5F0DF"/>
+      <stop offset="100%" stop-color="#B8AA7E"/>
+    </linearGradient>
+    <pattern id="goldDot" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="0.6" fill="#FFF3C4" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#goldBg)"/>
+  <rect width="800" height="600" fill="url(#goldDot)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#4A2F06" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="#4A2F06" stroke-width="0.6" opacity="0.55"/>
+  <g stroke="#4A2F06" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- Cloisonné enamel panel CLOSE-UP -->
+  <g transform="translate(400, 310)">
+    <!-- Outer frame -->
+    <rect x="-280" y="-180" width="560" height="360" fill="url(#enamelBlue)" stroke="#4A2F06" stroke-width="2"/>
+    <rect x="-272" y="-172" width="544" height="344" fill="none" stroke="#D4AF37" stroke-width="1"/>
+
+    <!-- Large central lotus roundel -->
+    <g>
+      <circle r="100" fill="url(#enamelBlue)" stroke="#D4AF37" stroke-width="2.5"/>
+      <!-- Outer petals ring -->
+      <g stroke="#D4AF37" stroke-width="1.5" fill="url(#enamelRed)">
+        <path d="M 0 -95 Q 18 -75 0 -55 Q -18 -75 0 -95 Z"/>
+        <path d="M 67 -67 Q 80 -42 55 -32 Q 42 -55 67 -67 Z"/>
+        <path d="M 95 0 Q 75 18 55 0 Q 75 -18 95 0 Z"/>
+        <path d="M 67 67 Q 80 42 55 32 Q 42 55 67 67 Z"/>
+        <path d="M 0 95 Q 18 75 0 55 Q -18 75 0 95 Z"/>
+        <path d="M -67 67 Q -80 42 -55 32 Q -42 55 -67 67 Z"/>
+        <path d="M -95 0 Q -75 18 -55 0 Q -75 -18 -95 0 Z"/>
+        <path d="M -67 -67 Q -80 -42 -55 -32 Q -42 -55 -67 -67 Z"/>
+      </g>
+      <!-- Inner ring -->
+      <circle r="50" fill="url(#enamelGreen)" stroke="#D4AF37" stroke-width="1.5"/>
+      <g stroke="#D4AF37" stroke-width="1" fill="url(#enamelWhite)">
+        <path d="M 0 -45 Q 12 -25 0 -15 Q -12 -25 0 -45 Z"/>
+        <path d="M 32 -32 Q 40 -15 22 -8 Q 13 -25 32 -32 Z"/>
+        <path d="M 45 0 Q 25 12 15 0 Q 25 -12 45 0 Z"/>
+        <path d="M 32 32 Q 40 15 22 8 Q 13 25 32 32 Z"/>
+        <path d="M 0 45 Q 12 25 0 15 Q -12 25 0 45 Z"/>
+        <path d="M -32 32 Q -40 15 -22 8 Q -13 25 -32 32 Z"/>
+        <path d="M -45 0 Q -25 12 -15 0 Q -25 -12 -45 0 Z"/>
+        <path d="M -32 -32 Q -40 -15 -22 -8 Q -13 -25 -32 -32 Z"/>
+      </g>
+      <!-- Central boss -->
+      <circle r="12" fill="url(#enamelRed)" stroke="#D4AF37" stroke-width="1"/>
+      <circle r="6" fill="#D4AF37"/>
+    </g>
+
+    <!-- Side smaller lotus roundels -->
+    <g>
+      <circle cx="-180" cy="0" r="45" fill="url(#enamelGreen)" stroke="#D4AF37" stroke-width="1.5"/>
+      <g stroke="#D4AF37" stroke-width="0.8" fill="url(#enamelRed)">
+        <path d="M -180 -40 Q -170 -25 -180 -18 Q -190 -25 -180 -40 Z"/>
+        <path d="M -148 -28 Q -140 -10 -160 -8 Q -170 -25 -148 -28 Z"/>
+        <path d="M -140 0 Q -150 10 -160 0 Q -150 -10 -140 0 Z"/>
+        <path d="M -148 28 Q -140 10 -160 8 Q -170 25 -148 28 Z"/>
+        <path d="M -180 40 Q -170 25 -180 18 Q -190 25 -180 40 Z"/>
+        <path d="M -212 28 Q -220 10 -200 8 Q -190 25 -212 28 Z"/>
+        <path d="M -220 0 Q -210 10 -200 0 Q -210 -10 -220 0 Z"/>
+        <path d="M -212 -28 Q -220 -10 -200 -8 Q -190 -25 -212 -28 Z"/>
+      </g>
+      <circle cx="-180" cy="0" r="8" fill="url(#enamelWhite)" stroke="#D4AF37" stroke-width="0.6"/>
+    </g>
+    <g>
+      <circle cx="180" cy="0" r="45" fill="url(#enamelGreen)" stroke="#D4AF37" stroke-width="1.5"/>
+      <g stroke="#D4AF37" stroke-width="0.8" fill="url(#enamelRed)">
+        <path d="M 180 -40 Q 190 -25 180 -18 Q 170 -25 180 -40 Z"/>
+        <path d="M 212 -28 Q 220 -10 200 -8 Q 190 -25 212 -28 Z"/>
+        <path d="M 220 0 Q 210 10 200 0 Q 210 -10 220 0 Z"/>
+        <path d="M 212 28 Q 220 10 200 8 Q 190 25 212 28 Z"/>
+        <path d="M 180 40 Q 190 25 180 18 Q 170 25 180 40 Z"/>
+        <path d="M 148 28 Q 140 10 160 8 Q 170 25 148 28 Z"/>
+        <path d="M 140 0 Q 150 10 160 0 Q 150 -10 140 0 Z"/>
+        <path d="M 148 -28 Q 140 -10 160 -8 Q 170 -25 148 -28 Z"/>
+      </g>
+      <circle cx="180" cy="0" r="8" fill="url(#enamelWhite)" stroke="#D4AF37" stroke-width="0.6"/>
+    </g>
+
+    <!-- Connecting gold-wire scrolls -->
+    <g stroke="#D4AF37" stroke-width="1.5" fill="none">
+      <path d="M -130 0 Q -110 -30 -100 0 Q -110 30 -130 0"/>
+      <path d="M 130 0 Q 110 -30 100 0 Q 110 30 130 0"/>
+    </g>
+    <g fill="url(#enamelWhite)">
+      <circle cx="-118" cy="0" r="3"/>
+      <circle cx="118" cy="0" r="3"/>
+    </g>
+
+    <!-- Corner scroll motifs -->
+    <g stroke="#D4AF37" stroke-width="1" fill="none">
+      <path d="M -260 -165 Q -240 -165 -235 -150 Q -245 -145 -255 -155"/>
+      <path d="M 260 -165 Q 240 -165 235 -150 Q 245 -145 255 -155"/>
+      <path d="M -260 165 Q -240 165 -235 150 Q -245 145 -255 155"/>
+      <path d="M 260 165 Q 240 165 235 150 Q 245 145 255 155"/>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="16" fill="#4A2F06" letter-spacing="3">掐絲琺瑯纏枝蓮紋・紋飾特寫</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="#4A2F06" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="#4A2F06" letter-spacing="1.5" opacity="0.9">NMTH · 02</text>
+  </g>
+</svg>

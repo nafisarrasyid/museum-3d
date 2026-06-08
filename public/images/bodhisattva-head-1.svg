@@ -1,0 +1,179 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="schistBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#7A8593"/>
+      <stop offset="50%" stop-color="#4A5460"/>
+      <stop offset="100%" stop-color="#242A32"/>
+    </linearGradient>
+    <linearGradient id="schist" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9AA4B1"/>
+      <stop offset="60%" stop-color="#606B78"/>
+      <stop offset="100%" stop-color="#353D46"/>
+    </linearGradient>
+    <linearGradient id="schistLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B5BDC8"/>
+      <stop offset="100%" stop-color="#7A8593"/>
+    </linearGradient>
+    <linearGradient id="paleInk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7DDE5"/>
+      <stop offset="100%" stop-color="#8A94A1"/>
+    </linearGradient>
+    <pattern id="schistGrain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="0.5" fill="#1C222A" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#schistBg)"/>
+  <rect width="800" height="600" fill="url(#schistGrain)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#paleInk)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#paleInk)" stroke-width="0.6" opacity="0.55"/>
+  <g stroke="url(#paleInk)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- BODHISATTVA HEAD - FRONT VIEW -->
+  <g transform="translate(400, 340)">
+    <!-- Halo / backing plane -->
+    <circle r="210" fill="url(#schist)" opacity="0.25"/>
+    <circle r="185" fill="none" stroke="url(#paleInk)" stroke-width="0.4" opacity="0.4"/>
+
+    <!-- Neck -->
+    <path d="M -50 140 L -55 200 L 55 200 L 50 140 Z" fill="url(#schist)" stroke="#1C222A" stroke-width="1"/>
+    <!-- Neck rings (Gandharan stylisation) -->
+    <g stroke="#1C222A" stroke-width="0.8" fill="none" opacity="0.6">
+      <path d="M -52 160 Q 0 168 52 160"/>
+      <path d="M -54 180 Q 0 188 54 180"/>
+    </g>
+
+    <!-- Head - oval face -->
+    <ellipse cx="0" cy="20" rx="95" ry="130" fill="url(#schist)" stroke="#1C222A" stroke-width="1.5"/>
+    <!-- Subtle shading on right cheek -->
+    <ellipse cx="35" cy="30" rx="45" ry="80" fill="url(#schist)" opacity="0.5"/>
+    <ellipse cx="-40" cy="0" rx="30" ry="60" fill="url(#schistLight)" opacity="0.35"/>
+
+    <!-- Hair wavy beneath turban -->
+    <g fill="#2A313B" stroke="#1C222A" stroke-width="0.5">
+      <path d="M -88 -55 Q -70 -75 -50 -60 Q -30 -78 -10 -62 Q 10 -78 30 -62 Q 50 -78 70 -60 Q 88 -75 88 -55 L 88 -35 Q 0 -45 -88 -35 Z"/>
+    </g>
+    <!-- Wavy hair strands -->
+    <g stroke="#131820" stroke-width="1" fill="none" opacity="0.7">
+      <path d="M -82 -50 Q -76 -60 -70 -50 Q -65 -60 -58 -50"/>
+      <path d="M -50 -55 Q -44 -65 -38 -55 Q -32 -65 -25 -55"/>
+      <path d="M -18 -58 Q -12 -68 -6 -58 Q 0 -68 6 -58"/>
+      <path d="M 15 -58 Q 21 -68 27 -58 Q 33 -68 40 -58"/>
+      <path d="M 48 -55 Q 54 -65 60 -55 Q 66 -65 72 -55"/>
+      <path d="M 78 -50 Q 84 -60 88 -50"/>
+    </g>
+
+    <!-- TURBAN -->
+    <g>
+      <!-- Main turban band - wrapped cloth -->
+      <path d="M -92 -55 Q -95 -100 -80 -130 Q -40 -160 0 -155 Q 50 -162 80 -140 Q 95 -110 92 -55 Z"
+            fill="url(#schistLight)" stroke="#1C222A" stroke-width="1.2"/>
+      <!-- Wrapping folds -->
+      <g stroke="#1C222A" stroke-width="0.7" fill="none" opacity="0.7">
+        <path d="M -88 -60 Q -80 -130 -30 -150"/>
+        <path d="M -70 -58 Q -60 -125 -10 -148"/>
+        <path d="M -40 -58 Q -35 -120 20 -150"/>
+        <path d="M 0 -58 Q 10 -120 55 -148"/>
+        <path d="M 40 -58 Q 50 -118 80 -138"/>
+        <path d="M 72 -58 Q 82 -115 92 -90"/>
+      </g>
+      <!-- Central jewel setting on turban -->
+      <g transform="translate(0, -100)">
+        <!-- Gold frame -->
+        <ellipse cx="0" cy="0" rx="24" ry="18" fill="url(#schistLight)" stroke="#1C222A" stroke-width="1"/>
+        <ellipse cx="0" cy="0" rx="20" ry="14" fill="url(#schistBg)" stroke="#1C222A" stroke-width="0.5"/>
+        <!-- Central "jewel" lotus -->
+        <circle cx="0" cy="0" r="9" fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.6"/>
+        <g stroke="#1C222A" stroke-width="0.4" fill="none">
+          <path d="M 0 -9 Q 3 -4 0 0 Q -3 -4 0 -9 Z"/>
+          <path d="M 9 0 Q 4 3 0 0 Q 4 -3 9 0 Z"/>
+          <path d="M 0 9 Q -3 4 0 0 Q 3 4 0 9 Z"/>
+          <path d="M -9 0 Q -4 -3 0 0 Q -4 3 -9 0 Z"/>
+        </g>
+        <circle cx="0" cy="0" r="3" fill="#1C222A" opacity="0.7"/>
+        <!-- Flanking small ornaments -->
+        <circle cx="-32" cy="0" r="4" fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.5"/>
+        <circle cx="32" cy="0" r="4" fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.5"/>
+      </g>
+      <!-- Turban top crest -->
+      <path d="M -30 -155 Q 0 -175 30 -155" fill="url(#schistLight)" stroke="#1C222A" stroke-width="1"/>
+      <circle cx="0" cy="-168" r="5" fill="url(#schist)" stroke="#1C222A" stroke-width="0.6"/>
+    </g>
+
+    <!-- Ornament ribbons flowing down -->
+    <g fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.6">
+      <path d="M -92 -40 Q -115 -20 -120 30 L -110 35 Q -100 0 -88 -35 Z"/>
+      <path d="M 92 -40 Q 115 -20 120 30 L 110 35 Q 100 0 88 -35 Z"/>
+    </g>
+
+    <!-- EYES - half-closed meditative -->
+    <g>
+      <!-- Upper lids -->
+      <path d="M -42 0 Q -28 -8 -12 0" fill="none" stroke="#1C222A" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M 12 0 Q 28 -8 42 0" fill="none" stroke="#1C222A" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Lower lid hint -->
+      <path d="M -40 3 Q -28 5 -14 3" fill="none" stroke="#1C222A" stroke-width="0.6" opacity="0.55"/>
+      <path d="M 14 3 Q 28 5 40 3" fill="none" stroke="#1C222A" stroke-width="0.6" opacity="0.55"/>
+      <!-- Eyebrows - arched -->
+      <path d="M -45 -10 Q -28 -22 -10 -14" fill="none" stroke="#1C222A" stroke-width="1.2"/>
+      <path d="M 10 -14 Q 28 -22 45 -10" fill="none" stroke="#1C222A" stroke-width="1.2"/>
+      <!-- Urna (forehead dot) -->
+      <circle cx="0" cy="-16" r="2" fill="#1C222A" opacity="0.75"/>
+    </g>
+
+    <!-- NOSE - straight Hellenistic ridge -->
+    <g fill="none" stroke="#1C222A" stroke-width="1">
+      <path d="M 0 -10 L -5 40 Q 0 46 5 40 L 0 -10 Z" stroke-width="1.2"/>
+      <!-- Nostrils -->
+      <circle cx="-4" cy="42" r="1.2" fill="#1C222A" opacity="0.7"/>
+      <circle cx="4" cy="42" r="1.2" fill="#1C222A" opacity="0.7"/>
+    </g>
+
+    <!-- MOUSTACHE -->
+    <g fill="none" stroke="#1C222A" stroke-width="1.4" stroke-linecap="round">
+      <path d="M -18 55 Q -10 62 -2 57"/>
+      <path d="M 18 55 Q 10 62 2 57"/>
+      <path d="M -22 56 Q -28 54 -28 58"/>
+      <path d="M 22 56 Q 28 54 28 58"/>
+    </g>
+
+    <!-- LIPS - full curving Hellenistic -->
+    <g fill="url(#schistBg)" stroke="#1C222A" stroke-width="1">
+      <!-- Upper lip -->
+      <path d="M -22 65 Q -12 58 -4 65 Q 0 62 4 65 Q 12 58 22 65 Q 15 72 0 70 Q -15 72 -22 65 Z"/>
+    </g>
+    <!-- Mouth line -->
+    <path d="M -22 67 Q 0 71 22 67" fill="none" stroke="#1C222A" stroke-width="0.6"/>
+
+    <!-- Chin -->
+    <path d="M -15 120 Q 0 130 15 120" fill="none" stroke="#1C222A" stroke-width="0.6" opacity="0.6"/>
+    <!-- Chin cleft hint -->
+    <line x1="0" y1="100" x2="0" y2="115" stroke="#1C222A" stroke-width="0.4" opacity="0.5"/>
+
+    <!-- Elongated earlobes -->
+    <g>
+      <path d="M -95 25 Q -108 45 -100 80 Q -90 85 -85 75" fill="url(#schist)" stroke="#1C222A" stroke-width="0.8"/>
+      <path d="M 95 25 Q 108 45 100 80 Q 90 85 85 75" fill="url(#schist)" stroke="#1C222A" stroke-width="0.8"/>
+      <!-- Earrings -->
+      <circle cx="-100" cy="85" r="5" fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.5"/>
+      <circle cx="100" cy="85" r="5" fill="url(#schistLight)" stroke="#1C222A" stroke-width="0.5"/>
+      <circle cx="-100" cy="85" r="2" fill="#1C222A" opacity="0.6"/>
+      <circle cx="100" cy="85" r="2" fill="#1C222A" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="18" fill="url(#paleInk)" letter-spacing="3">菩薩頭像・正面像</text>
+  <text x="400" y="148" text-anchor="middle" font-family="serif" font-size="13" fill="url(#paleInk)" letter-spacing="2" opacity="0.85">犍陀羅・貴霜王朝 (2–3 世紀)</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#paleInk)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#paleInk)" letter-spacing="1.5" opacity="0.85">NMTH · 01</text>
+  </g>
+</svg>

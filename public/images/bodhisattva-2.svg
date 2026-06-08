@@ -1,0 +1,100 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="marbleBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#E8DFC6"/>
+      <stop offset="60%" stop-color="#B8A978"/>
+      <stop offset="100%" stop-color="#7D6A3E"/>
+    </linearGradient>
+    <linearGradient id="marble" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6F0DC"/>
+      <stop offset="100%" stop-color="#C9BE9A"/>
+    </linearGradient>
+    <linearGradient id="darkInk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5A4418"/>
+      <stop offset="100%" stop-color="#3A2B0D"/>
+    </linearGradient>
+    <pattern id="marbleGrain" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="0.5" fill="#7D6A3E" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#marbleBg)"/>
+  <rect width="800" height="600" fill="url(#marbleGrain)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#darkInk)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#darkInk)" stroke-width="0.6" opacity="0.55"/>
+  <g stroke="url(#darkInk)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- Head & torso close-up -->
+  <g transform="translate(400, 320) scale(2.4)">
+    <!-- Halo -->
+    <circle cx="0" cy="-70" r="85" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.5" opacity="0.6"/>
+    <circle cx="0" cy="-70" r="73" fill="none" stroke="url(#darkInk)" stroke-width="0.4" opacity="0.5"/>
+    <!-- Rays -->
+    <g stroke="url(#darkInk)" stroke-width="0.3" opacity="0.4">
+      <line x1="0" y1="-155" x2="0" y2="-145"/>
+      <line x1="60" y1="-130" x2="53" y2="-122"/>
+      <line x1="-60" y1="-130" x2="-53" y2="-122"/>
+      <line x1="75" y1="-70" x2="65" y2="-70"/>
+      <line x1="-75" y1="-70" x2="-65" y2="-70"/>
+      <line x1="55" y1="-10" x2="48" y2="-18"/>
+      <line x1="-55" y1="-10" x2="-48" y2="-18"/>
+    </g>
+
+    <!-- Head -->
+    <ellipse cx="0" cy="-70" rx="32" ry="38" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.5"/>
+    <!-- Hair -->
+    <path d="M -30 -95 Q -15 -110 0 -108 Q 15 -110 30 -95 L 30 -85 Q 0 -98 -30 -85 Z" fill="url(#darkInk)" opacity="0.35"/>
+    <!-- Crown -->
+    <path d="M -28 -98 L -20 -115 L -10 -105 L 0 -117 L 10 -105 L 20 -115 L 28 -98 L -28 -98 Z" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.5"/>
+    <!-- Crown jewels -->
+    <g fill="url(#darkInk)" opacity="0.55">
+      <circle cx="-20" cy="-112" r="1.5"/>
+      <circle cx="0" cy="-114" r="2"/>
+      <circle cx="20" cy="-112" r="1.5"/>
+    </g>
+    <!-- Eyes -->
+    <path d="M -15 -73 Q -9 -68 -3 -73" fill="none" stroke="url(#darkInk)" stroke-width="0.6"/>
+    <path d="M 3 -73 Q 9 -68 15 -73" fill="none" stroke="url(#darkInk)" stroke-width="0.6"/>
+    <!-- Eyebrows -->
+    <path d="M -17 -80 Q -10 -83 -3 -80" fill="none" stroke="url(#darkInk)" stroke-width="0.5"/>
+    <path d="M 3 -80 Q 10 -83 17 -80" fill="none" stroke="url(#darkInk)" stroke-width="0.5"/>
+    <!-- Urna -->
+    <circle cx="0" cy="-82" r="1.5" fill="url(#darkInk)" opacity="0.6"/>
+    <!-- Nose -->
+    <path d="M 0 -75 L -2 -60 Q 0 -58 2 -60 Z" fill="none" stroke="url(#darkInk)" stroke-width="0.4"/>
+    <!-- Mouth -->
+    <path d="M -5 -52 Q 0 -49 5 -52" fill="none" stroke="url(#darkInk)" stroke-width="0.5"/>
+    <!-- Chin dimple -->
+    <path d="M 0 -46 L 0 -42" stroke="url(#darkInk)" stroke-width="0.3" opacity="0.5"/>
+
+    <!-- Earlobes — elongated -->
+    <path d="M -30 -70 Q -35 -55 -33 -40" fill="none" stroke="url(#darkInk)" stroke-width="0.8"/>
+    <path d="M 30 -70 Q 35 -55 33 -40" fill="none" stroke="url(#darkInk)" stroke-width="0.8"/>
+    <circle cx="-33" cy="-43" r="2" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.4"/>
+    <circle cx="33" cy="-43" r="2" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.4"/>
+
+    <!-- Shoulders & jewelry -->
+    <path d="M -40 -30 Q -45 0 -40 25 L 40 25 Q 45 0 40 -30 Z" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.5"/>
+    <!-- Necklaces layered -->
+    <path d="M -28 -20 Q 0 -10 28 -20" fill="none" stroke="url(#darkInk)" stroke-width="0.5" opacity="0.7"/>
+    <path d="M -32 -10 Q 0 2 32 -10" fill="none" stroke="url(#darkInk)" stroke-width="0.4" opacity="0.7"/>
+    <path d="M -28 5 Q 0 18 28 5" fill="none" stroke="url(#darkInk)" stroke-width="0.4" opacity="0.6"/>
+    <!-- Central pendant -->
+    <circle cx="0" cy="18" r="4" fill="url(#marble)" stroke="url(#darkInk)" stroke-width="0.4"/>
+    <circle cx="0" cy="18" r="1.5" fill="url(#darkInk)" opacity="0.5"/>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="16" fill="url(#darkInk)" letter-spacing="3">菩薩面容・寶冠瓔珞特寫</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#darkInk)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#darkInk)" letter-spacing="1.5" opacity="0.85">NMTH · 02</text>
+  </g>
+</svg>

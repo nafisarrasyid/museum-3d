@@ -1,0 +1,118 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="navyBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#2A4A75"/>
+      <stop offset="60%" stop-color="#172F4E"/>
+      <stop offset="100%" stop-color="#0B1D33"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E8A8"/>
+      <stop offset="45%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8B6914"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#F3EEDB"/>
+      <stop offset="100%" stop-color="#B5A884"/>
+    </radialGradient>
+    <pattern id="goldThread" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="0.7" fill="#D4AF37" opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#navyBg)"/>
+  <rect width="800" height="600" fill="url(#goldThread)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#gold)" stroke-width="0.6" opacity="0.55"/>
+  <g stroke="url(#gold)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- BUCKLE CLOSE-UP -->
+  <g transform="translate(400, 310)">
+    <!-- Outer gold rim (large) -->
+    <circle r="200" fill="url(#gold)" stroke="#6B4B0B" stroke-width="2"/>
+    <!-- Filigree border -->
+    <circle r="192" fill="none" stroke="#6B4B0B" stroke-width="0.5" opacity="0.7"/>
+    <circle r="185" fill="none" stroke="#6B4B0B" stroke-width="0.3" opacity="0.5"/>
+
+    <!-- Inner enamelled field -->
+    <circle r="175" fill="#1B335B" stroke="url(#gold)" stroke-width="1"/>
+
+    <!-- Ornamental ring 1 -->
+    <circle r="170" fill="none" stroke="url(#gold)" stroke-width="0.6" opacity="0.6"/>
+    <circle r="155" fill="none" stroke="url(#gold)" stroke-width="0.4" opacity="0.5" stroke-dasharray="4,2"/>
+
+    <!-- Gold radiating filigree -->
+    <g stroke="url(#gold)" stroke-width="0.6" fill="none" opacity="0.75">
+      <path d="M 0 -150 Q 10 -120 0 -90"/>
+      <path d="M 106 -106 Q 84 -84 64 -64"/>
+      <path d="M 150 0 Q 120 10 90 0"/>
+      <path d="M 106 106 Q 84 84 64 64"/>
+      <path d="M 0 150 Q -10 120 0 90"/>
+      <path d="M -106 106 Q -84 84 -64 64"/>
+      <path d="M -150 0 Q -120 10 -90 0"/>
+      <path d="M -106 -106 Q -84 -84 -64 -64"/>
+    </g>
+
+    <!-- Central pearl cluster -->
+    <circle cx="0" cy="0" r="45" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.8"/>
+    <circle cx="-12" cy="-12" r="14" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="18" cy="15" r="6" fill="#FFFFFF" opacity="0.35"/>
+
+    <!-- Inner small pearls orbit 1 -->
+    <g>
+      <circle cx="0" cy="-78" r="13" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.4"/>
+      <circle cx="55" cy="-55" r="13" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.4"/>
+      <circle cx="78" cy="0" r="13" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.4"/>
+      <circle cx="55" cy="55" r="13" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.4"/>
+      <circle cx="0" cy="78" r="13" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.4"/>
+      <circle cx="-55" cy="55" r="13" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.4"/>
+      <circle cx="-78" cy="0" r="13" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.4"/>
+      <circle cx="-55" cy="-55" r="13" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.4"/>
+    </g>
+    <!-- Pearl highlights orbit 1 -->
+    <g fill="#FFFFFF" opacity="0.65">
+      <circle cx="-4" cy="-82" r="4"/>
+      <circle cx="51" cy="-59" r="4"/>
+      <circle cx="74" cy="-4" r="4"/>
+      <circle cx="51" cy="51" r="4"/>
+      <circle cx="-4" cy="74" r="4"/>
+      <circle cx="-59" cy="51" r="4"/>
+      <circle cx="-82" cy="-4" r="4"/>
+      <circle cx="-59" cy="-59" r="4"/>
+    </g>
+
+    <!-- Outer ring of 16 tiny pearls -->
+    <g>
+      <circle cx="0" cy="-130" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="50" cy="-120" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="92" cy="-92" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="120" cy="-50" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="130" cy="0" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="120" cy="50" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="92" cy="92" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="50" cy="120" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="0" cy="130" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="-50" cy="120" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="-92" cy="92" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="-120" cy="50" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="-130" cy="0" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="-120" cy="-50" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="-92" cy="-92" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="-50" cy="-120" r="6" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="16" fill="url(#gold)" letter-spacing="3">鑲珠圓版・帶扣特寫</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#gold)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#gold)" letter-spacing="1.5" opacity="0.85">NMTH · 02</text>
+  </g>
+</svg>

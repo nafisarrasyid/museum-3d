@@ -1,0 +1,85 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sandBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#C67A4A"/>
+      <stop offset="50%" stop-color="#9B5632"/>
+      <stop offset="100%" stop-color="#6B3818"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5DEB3"/>
+      <stop offset="100%" stop-color="#C9A478"/>
+    </linearGradient>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="0.6" fill="#6B3818" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sandBg)"/>
+  <rect width="800" height="600" fill="url(#grain)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#cream)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#cream)" stroke-width="0.6" opacity="0.6"/>
+  <g stroke="url(#cream)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- Central medallion ring -->
+  <g transform="translate(400, 310)">
+    <circle r="200" fill="none" stroke="url(#cream)" stroke-width="2"/>
+    <circle r="186" fill="none" stroke="url(#cream)" stroke-width="0.6" opacity="0.6"/>
+
+    <!-- Tree branch with flowering blossoms -->
+    <path d="M -160 140 Q -100 80 -40 30 Q 20 -20 80 -70 Q 130 -110 170 -140" fill="none" stroke="#5A2E12" stroke-width="8" stroke-linecap="round"/>
+    <!-- Secondary branches -->
+    <path d="M -40 30 Q -60 -20 -30 -70" fill="none" stroke="#5A2E12" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 20 -20 Q 60 -10 70 40" fill="none" stroke="#5A2E12" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 80 -70 Q 120 -50 130 0" fill="none" stroke="#5A2E12" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 80 -70 Q 40 -110 10 -130" fill="none" stroke="#5A2E12" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Blossoms -->
+    <g fill="#D88E5C" stroke="#5A2E12" stroke-width="0.8">
+      <circle cx="-30" cy="-70" r="16"/>
+      <circle cx="-150" cy="140" r="18"/>
+      <circle cx="70" cy="40" r="15"/>
+      <circle cx="130" cy="0" r="17"/>
+      <circle cx="10" cy="-130" r="16"/>
+      <circle cx="170" cy="-140" r="18"/>
+    </g>
+    <!-- Flower petals and stamens -->
+    <g fill="url(#cream)">
+      <circle cx="-30" cy="-70" r="6"/>
+      <circle cx="-150" cy="140" r="7"/>
+      <circle cx="70" cy="40" r="6"/>
+      <circle cx="130" cy="0" r="7"/>
+      <circle cx="10" cy="-130" r="6"/>
+      <circle cx="170" cy="-140" r="7"/>
+    </g>
+    <g stroke="url(#cream)" stroke-width="1" fill="none" opacity="0.6">
+      <path d="M -30 -70 L -30 -90"/>
+      <path d="M -30 -70 L -50 -78"/>
+      <path d="M -30 -70 L -10 -78"/>
+      <path d="M -30 -70 L -50 -60"/>
+      <path d="M -30 -70 L -10 -60"/>
+    </g>
+    <!-- Leaves -->
+    <g fill="#8B4A22" opacity="0.9" stroke="#5A2E12" stroke-width="0.5">
+      <path d="M -80 -5 Q -95 -15 -105 5 Q -95 10 -80 -5 Z"/>
+      <path d="M 40 -15 Q 55 -25 65 -5 Q 55 0 40 -15 Z"/>
+      <path d="M 110 -80 Q 125 -90 135 -70 Q 125 -65 110 -80 Z"/>
+      <path d="M -60 70 Q -45 60 -35 80 Q -45 85 -60 70 Z"/>
+    </g>
+    <!-- Inner label -->
+    <text y="180" text-anchor="middle" font-family="serif" font-size="14" fill="url(#cream)" opacity="0.7">娑羅樹紋</text>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="16" fill="url(#cream)" letter-spacing="3">開花娑羅樹枝紋・細部</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#cream)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#cream)" letter-spacing="1.5" opacity="0.85">NMTH · 03</text>
+  </g>
+</svg>

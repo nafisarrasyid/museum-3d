@@ -1,0 +1,177 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="redBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#B82A2E"/>
+      <stop offset="50%" stop-color="#8B1A1A"/>
+      <stop offset="100%" stop-color="#5A0E10"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9E8A8"/>
+      <stop offset="45%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8B6914"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F5F5"/>
+      <stop offset="50%" stop-color="#BFBFBF"/>
+      <stop offset="100%" stop-color="#787878"/>
+    </linearGradient>
+    <pattern id="silkGrain" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="0.8" fill="#D4AF37" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#redBg)"/>
+  <rect width="800" height="600" fill="url(#silkGrain)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#gold)" stroke-width="0.6" opacity="0.6"/>
+  <g stroke="url(#gold)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- Couching technique diagram — showing laid gold threads anchored by silk stitches -->
+  <g transform="translate(400, 340)">
+    <!-- Big magnified fabric section -->
+    <rect x="-280" y="-170" width="560" height="320" fill="#6B1415" stroke="url(#gold)" stroke-width="1.5"/>
+    <!-- Silk warp/weft grid (subtle) -->
+    <g stroke="#4A0E0E" stroke-width="0.4" opacity="0.4">
+      <path d="M -275 -165 L 275 -165 M -275 -150 L 275 -150 M -275 -135 L 275 -135 M -275 -120 L 275 -120 M -275 -105 L 275 -105 M -275 -90 L 275 -90 M -275 -75 L 275 -75 M -275 -60 L 275 -60 M -275 -45 L 275 -45 M -275 -30 L 275 -30 M -275 -15 L 275 -15 M -275 0 L 275 0 M -275 15 L 275 15 M -275 30 L 275 30 M -275 45 L 275 45 M -275 60 L 275 60 M -275 75 L 275 75 M -275 90 L 275 90 M -275 105 L 275 105 M -275 120 L 275 120 M -275 135 L 275 135 M -275 145 L 275 145"/>
+    </g>
+
+    <!-- DRAGON SCALE pattern — rows of laid gold threads anchored with silk stitches -->
+    <g transform="translate(-180, -60)">
+      <!-- Scale outlines (laid gold threads forming scale shapes) -->
+      <g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round">
+        <path d="M -90 0 Q -75 -20 -60 0"/>
+        <path d="M -60 0 Q -45 -20 -30 0"/>
+        <path d="M -30 0 Q -15 -20 0 0"/>
+        <path d="M 0 0 Q 15 -20 30 0"/>
+        <path d="M 30 0 Q 45 -20 60 0"/>
+        <path d="M 60 0 Q 75 -20 90 0"/>
+        <!-- Row 2 offset -->
+        <path d="M -75 20 Q -60 0 -45 20"/>
+        <path d="M -45 20 Q -30 0 -15 20"/>
+        <path d="M -15 20 Q 0 0 15 20"/>
+        <path d="M 15 20 Q 30 0 45 20"/>
+        <path d="M 45 20 Q 60 0 75 20"/>
+        <!-- Row 3 -->
+        <path d="M -90 40 Q -75 20 -60 40"/>
+        <path d="M -60 40 Q -45 20 -30 40"/>
+        <path d="M -30 40 Q -15 20 0 40"/>
+        <path d="M 0 40 Q 15 20 30 40"/>
+        <path d="M 30 40 Q 45 20 60 40"/>
+        <path d="M 60 40 Q 75 20 90 40"/>
+      </g>
+      <!-- Silk anchor stitches (tiny red lines over gold) -->
+      <g stroke="#4A0E0E" stroke-width="1" stroke-linecap="round">
+        <line x1="-78" y1="-2" x2="-72" y2="-14"/>
+        <line x1="-48" y1="-2" x2="-42" y2="-14"/>
+        <line x1="-18" y1="-2" x2="-12" y2="-14"/>
+        <line x1="12" y1="-2" x2="18" y2="-14"/>
+        <line x1="42" y1="-2" x2="48" y2="-14"/>
+        <line x1="72" y1="-2" x2="78" y2="-14"/>
+        <line x1="-63" y1="18" x2="-57" y2="6"/>
+        <line x1="-33" y1="18" x2="-27" y2="6"/>
+        <line x1="-3" y1="18" x2="3" y2="6"/>
+        <line x1="27" y1="18" x2="33" y2="6"/>
+        <line x1="57" y1="18" x2="63" y2="6"/>
+        <line x1="-78" y1="38" x2="-72" y2="26"/>
+        <line x1="-48" y1="38" x2="-42" y2="26"/>
+        <line x1="-18" y1="38" x2="-12" y2="26"/>
+        <line x1="12" y1="38" x2="18" y2="26"/>
+        <line x1="42" y1="38" x2="48" y2="26"/>
+        <line x1="72" y1="38" x2="78" y2="26"/>
+      </g>
+      <!-- Label -->
+      <text x="0" y="80" text-anchor="middle" font-family="serif" font-size="12" fill="url(#gold)" letter-spacing="2">鱗片（鱗）</text>
+    </g>
+
+    <!-- WATER RIPPLE / WAVE pattern -->
+    <g transform="translate(180, -60)">
+      <!-- Laid silver threads as curving waves -->
+      <g fill="none" stroke="url(#silver)" stroke-width="4" stroke-linecap="round">
+        <path d="M -90 0 Q -60 -20 -30 0 Q 0 20 30 0 Q 60 -20 90 0"/>
+        <path d="M -90 20 Q -60 0 -30 20 Q 0 40 30 20 Q 60 0 90 20"/>
+        <path d="M -90 -20 Q -60 -40 -30 -20 Q 0 0 30 -20 Q 60 -40 90 -20"/>
+        <path d="M -90 40 Q -60 20 -30 40 Q 0 60 30 40 Q 60 20 90 40"/>
+      </g>
+      <!-- Silk couching stitches -->
+      <g stroke="#4A0E0E" stroke-width="0.8" stroke-linecap="round">
+        <line x1="-60" y1="-20" x2="-60" y2="-10"/>
+        <line x1="-30" y1="0" x2="-30" y2="10"/>
+        <line x1="0" y1="20" x2="0" y2="30"/>
+        <line x1="30" y1="0" x2="30" y2="10"/>
+        <line x1="60" y1="-20" x2="60" y2="-10"/>
+        <line x1="-60" y1="0" x2="-60" y2="10"/>
+        <line x1="-30" y1="20" x2="-30" y2="30"/>
+        <line x1="30" y1="20" x2="30" y2="30"/>
+        <line x1="60" y1="0" x2="60" y2="10"/>
+      </g>
+      <text x="0" y="80" text-anchor="middle" font-family="serif" font-size="12" fill="url(#silver)" letter-spacing="2">水波紋（波）</text>
+    </g>
+
+    <!-- FEATHER/PLUME pattern -->
+    <g transform="translate(0, 90)">
+      <!-- Shaft + barbs -->
+      <path d="M -120 0 L 120 0" fill="none" stroke="url(#gold)" stroke-width="4"/>
+      <g fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round">
+        <!-- Upper barbs -->
+        <line x1="-110" y1="0" x2="-120" y2="-15"/>
+        <line x1="-95" y1="0" x2="-105" y2="-18"/>
+        <line x1="-80" y1="0" x2="-90" y2="-20"/>
+        <line x1="-65" y1="0" x2="-75" y2="-22"/>
+        <line x1="-50" y1="0" x2="-60" y2="-24"/>
+        <line x1="-35" y1="0" x2="-45" y2="-25"/>
+        <line x1="-20" y1="0" x2="-30" y2="-26"/>
+        <line x1="-5" y1="0" x2="-15" y2="-26"/>
+        <line x1="10" y1="0" x2="0" y2="-26"/>
+        <line x1="25" y1="0" x2="15" y2="-25"/>
+        <line x1="40" y1="0" x2="30" y2="-24"/>
+        <line x1="55" y1="0" x2="45" y2="-22"/>
+        <line x1="70" y1="0" x2="60" y2="-20"/>
+        <line x1="85" y1="0" x2="75" y2="-18"/>
+        <line x1="100" y1="0" x2="90" y2="-16"/>
+      </g>
+      <g fill="none" stroke="url(#silver)" stroke-width="2" stroke-linecap="round" opacity="0.9">
+        <!-- Lower barbs -->
+        <line x1="-110" y1="0" x2="-120" y2="15"/>
+        <line x1="-95" y1="0" x2="-105" y2="18"/>
+        <line x1="-80" y1="0" x2="-90" y2="20"/>
+        <line x1="-65" y1="0" x2="-75" y2="22"/>
+        <line x1="-50" y1="0" x2="-60" y2="24"/>
+        <line x1="-35" y1="0" x2="-45" y2="25"/>
+        <line x1="-20" y1="0" x2="-30" y2="26"/>
+        <line x1="-5" y1="0" x2="-15" y2="26"/>
+        <line x1="10" y1="0" x2="0" y2="26"/>
+        <line x1="25" y1="0" x2="15" y2="25"/>
+        <line x1="40" y1="0" x2="30" y2="24"/>
+        <line x1="55" y1="0" x2="45" y2="22"/>
+        <line x1="70" y1="0" x2="60" y2="20"/>
+        <line x1="85" y1="0" x2="75" y2="18"/>
+        <line x1="100" y1="0" x2="90" y2="16"/>
+      </g>
+      <!-- Anchor stitches on shaft -->
+      <g stroke="#4A0E0E" stroke-width="0.8">
+        <line x1="-90" y1="-3" x2="-90" y2="3"/>
+        <line x1="-60" y1="-3" x2="-60" y2="3"/>
+        <line x1="-30" y1="-3" x2="-30" y2="3"/>
+        <line x1="0" y1="-3" x2="0" y2="3"/>
+        <line x1="30" y1="-3" x2="30" y2="3"/>
+        <line x1="60" y1="-3" x2="60" y2="3"/>
+        <line x1="90" y1="-3" x2="90" y2="3"/>
+      </g>
+      <text x="0" y="56" text-anchor="middle" font-family="serif" font-size="12" fill="url(#gold)" letter-spacing="2">鳳羽紋（羽）</text>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="16" fill="url(#gold)" letter-spacing="3">盤金技法・鱗・波・羽三類紋理</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#gold)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#gold)" letter-spacing="1.5" opacity="0.85">NMTH · 03</text>
+  </g>
+</svg>

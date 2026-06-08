@@ -1,0 +1,149 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="navyBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#2A4A75"/>
+      <stop offset="60%" stop-color="#172F4E"/>
+      <stop offset="100%" stop-color="#0B1D33"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E8A8"/>
+      <stop offset="45%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8B6914"/>
+    </linearGradient>
+    <linearGradient id="sashYellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8BA33"/>
+      <stop offset="50%" stop-color="#C99516"/>
+      <stop offset="100%" stop-color="#8F680B"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#F3EEDB"/>
+      <stop offset="100%" stop-color="#B5A884"/>
+    </radialGradient>
+    <pattern id="goldThread" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="0.7" fill="#D4AF37" opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#navyBg)"/>
+  <rect width="800" height="600" fill="url(#goldThread)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#gold)" stroke-width="0.6" opacity="0.55"/>
+  <g stroke="url(#gold)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- Belt sash — horizontal band -->
+  <rect x="120" y="260" width="560" height="50" fill="url(#sashYellow)" stroke="url(#gold)" stroke-width="1"/>
+  <!-- Sash texture lines -->
+  <g stroke="#5C3F08" stroke-width="0.3" opacity="0.45">
+    <line x1="120" y1="272" x2="680" y2="272"/>
+    <line x1="120" y1="285" x2="680" y2="285"/>
+    <line x1="120" y1="298" x2="680" y2="298"/>
+  </g>
+  <!-- Tapered ends -->
+  <path d="M 120 260 L 90 275 L 90 295 L 120 310 Z" fill="url(#sashYellow)" stroke="url(#gold)" stroke-width="1"/>
+  <path d="M 680 260 L 710 275 L 710 295 L 680 310 Z" fill="url(#sashYellow)" stroke="url(#gold)" stroke-width="1"/>
+
+  <!-- CENTRAL BUCKLE (round plate) -->
+  <g transform="translate(400, 285)">
+    <!-- Outer gold rim -->
+    <circle r="78" fill="url(#gold)" stroke="#6B4B0B" stroke-width="1.5"/>
+    <!-- Inner field (pearl setting ground) -->
+    <circle r="66" fill="#1B335B" stroke="url(#gold)" stroke-width="0.6"/>
+    <!-- Gold filigree ring -->
+    <circle r="66" fill="none" stroke="url(#gold)" stroke-width="0.5" stroke-dasharray="3,1.5" opacity="0.7"/>
+
+    <!-- Central pearl (large) -->
+    <circle r="18" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.4"/>
+    <circle cx="-5" cy="-5" r="5" fill="#FFFFFF" opacity="0.65"/>
+
+    <!-- Outer ring of 8 smaller pearls -->
+    <g>
+      <circle cx="0" cy="-50" r="7" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="35" cy="-35" r="7" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="50" cy="0" r="7" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="35" cy="35" r="7" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="0" cy="50" r="7" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="-35" cy="35" r="7" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="-50" cy="0" r="7" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+      <circle cx="-35" cy="-35" r="7" fill="url(#pearl)" stroke="#6B4B0B" stroke-width="0.3"/>
+    </g>
+    <!-- Pearl highlights -->
+    <g fill="#FFFFFF" opacity="0.6">
+      <circle cx="-2" cy="-52" r="2"/>
+      <circle cx="33" cy="-37" r="2"/>
+      <circle cx="48" cy="-2" r="2"/>
+      <circle cx="33" cy="33" r="2"/>
+      <circle cx="-2" cy="48" r="2"/>
+      <circle cx="-37" cy="33" r="2"/>
+      <circle cx="-52" cy="-2" r="2"/>
+      <circle cx="-37" cy="-37" r="2"/>
+    </g>
+    <!-- Gold connecting filigree -->
+    <g stroke="url(#gold)" stroke-width="0.6" fill="none" opacity="0.8">
+      <path d="M 0 -28 Q 8 -40 0 -42"/>
+      <path d="M 20 -20 Q 30 -28 28 -28"/>
+      <path d="M 28 0 Q 40 0 42 0"/>
+      <path d="M 20 20 Q 30 28 28 28"/>
+      <path d="M 0 28 Q -8 40 0 42"/>
+      <path d="M -20 20 Q -30 28 -28 28"/>
+      <path d="M -28 0 Q -40 0 -42 0"/>
+      <path d="M -20 -20 Q -30 -28 -28 -28"/>
+    </g>
+  </g>
+
+  <!-- Rings on each side of buckle for pendants -->
+  <g transform="translate(285, 285)">
+    <circle r="10" fill="none" stroke="url(#gold)" stroke-width="2"/>
+    <circle r="6" fill="none" stroke="url(#gold)" stroke-width="1"/>
+  </g>
+  <g transform="translate(515, 285)">
+    <circle r="10" fill="none" stroke="url(#gold)" stroke-width="2"/>
+    <circle r="6" fill="none" stroke="url(#gold)" stroke-width="1"/>
+  </g>
+
+  <!-- Pendants hanging down -->
+  <g transform="translate(285, 295)">
+    <path d="M 0 0 L 0 120" stroke="url(#gold)" stroke-width="1.5"/>
+    <!-- Small pendant bag -->
+    <path d="M -18 125 L 18 125 L 22 170 L -22 170 Z" fill="url(#sashYellow)" stroke="url(#gold)" stroke-width="1"/>
+    <path d="M -18 125 Q 0 115 18 125" fill="url(#gold)" stroke="#6B4B0B" stroke-width="0.5"/>
+    <!-- Embroidery on pendant bag -->
+    <circle cx="0" cy="145" r="6" fill="none" stroke="url(#gold)" stroke-width="0.6"/>
+    <!-- Tassel -->
+    <g stroke="url(#gold)" stroke-width="0.6">
+      <line x1="-12" y1="170" x2="-14" y2="200"/>
+      <line x1="-6" y1="170" x2="-7" y2="205"/>
+      <line x1="0" y1="170" x2="0" y2="210"/>
+      <line x1="6" y1="170" x2="7" y2="205"/>
+      <line x1="12" y1="170" x2="14" y2="200"/>
+    </g>
+  </g>
+  <g transform="translate(515, 295)">
+    <path d="M 0 0 L 0 120" stroke="url(#gold)" stroke-width="1.5"/>
+    <path d="M -18 125 L 18 125 L 22 170 L -22 170 Z" fill="url(#sashYellow)" stroke="url(#gold)" stroke-width="1"/>
+    <path d="M -18 125 Q 0 115 18 125" fill="url(#gold)" stroke="#6B4B0B" stroke-width="0.5"/>
+    <circle cx="0" cy="145" r="6" fill="none" stroke="url(#gold)" stroke-width="0.6"/>
+    <g stroke="url(#gold)" stroke-width="0.6">
+      <line x1="-12" y1="170" x2="-14" y2="200"/>
+      <line x1="-6" y1="170" x2="-7" y2="205"/>
+      <line x1="0" y1="170" x2="0" y2="210"/>
+      <line x1="6" y1="170" x2="7" y2="205"/>
+      <line x1="12" y1="170" x2="14" y2="200"/>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="18" fill="url(#gold)" letter-spacing="3">鑲珠圓版朝服帶・全帶</text>
+  <text x="400" y="150" text-anchor="middle" font-family="serif" font-size="13" fill="url(#gold)" letter-spacing="2" opacity="0.8">清・十八至十九世紀</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#gold)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#gold)" letter-spacing="1.5" opacity="0.85">NMTH · 01</text>
+  </g>
+</svg>

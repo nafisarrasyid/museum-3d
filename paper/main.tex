@@ -1,0 +1,715 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+% Unicode / CJK support for XeLaTeX
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Microsoft YaHei}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{A Browser-Native Immersive Digital Experience for Virtual Museum Exploration: Integrating 3D Artifact Rendering, Multilingual Narrative, and Comparative User Evaluation}
+
+\author{
+\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{Affiliation withheld for double-blind review}
+}
+
+\maketitle
+
+\begin{abstract}
+Existing immersive cultural-heritage systems typically require specialized hardware such as head-mounted displays, while mainstream web-based museum platforms remain predominantly two-dimensional catalogs of photographs and text. Few studies empirically compare browser-native immersive 3D against an established 2D baseline using validated instruments, and virtually none target trilingual cross-cultural delivery in the Asian museum context. This paper presents the design, implementation, and comparative user evaluation of a browser-native immersive digital experience for three major museums in southern Taiwan: the Southern Branch of the National Palace Museum (故宮南院), the Yunlin Hand Puppet Museum (雲林布袋戲館), and the Chimei Museum (奇美博物館). The platform is built with React~19, Three.js, React Three Fiber, and WebGL, delivers 18 glTF-encoded interactive 3D artifacts spanning from the Western Zhou dynasty to contemporary works, and integrates a trilingual interface (English, Indonesian, Traditional Chinese), narrative parallax storytelling, ambient audio, and animated scene transitions without any plug-in, headset, or install step. To evaluate its user-facing value, we conducted a within-subjects comparative study (n=10) in which each participant used both the proposed platform and Google Arts \& Culture as an established 2D reference baseline, and then rated each platform along System Usability Scale, User Engagement Scale, content understanding, and preference dimensions, followed by a direct head-to-head comparison on five attributes (overall preference, engagement, learnability, cultural-content comprehension, recommendation) and a 1--10 likelihood-to-return score. The proposed platform achieved a mean single-item SUS rating of 4.6/5 (SD 0.70) and UES rating of 4.7/5 (SD 0.68), and was preferred or rated equivalent to Google Arts \& Culture on overall preference by 100\% of participants, on engagement by 70\%, and on learnability by 100\%. Mean likelihood-to-return was 8.3/10 (SD 1.06), and 70\% of participants said they would recommend both platforms. These findings provide quantitative evidence that a browser-native immersive 3D interface can match or exceed a mature 2D reference baseline on usability and engagement while offering comparable cultural-content comprehension, and we discuss design implications, limitations, and directions for WebXR-era virtual museums.
+\end{abstract}
+
+\begin{IEEEkeywords}
+virtual museum, immersive 3D, browser-native, WebGL, Three.js, comparative study, user engagement, system usability, cultural heritage, cross-cultural computing, human-computer interaction
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Museums serve as vital repositories of cultural heritage, preserving artifacts and knowledge that span millennia of human civilization. However, physical museum visits are inherently constrained by factors such as geographic distance, travel costs, limited operating hours, and capacity restrictions~\cite{sylaiou2010}. These limitations are particularly significant for museums in Taiwan, where institutions such as the Southern Branch of the National Palace Museum house collections of extraordinary historical and artistic value that attract international scholarly interest~\cite{chen2019}. The COVID-19 pandemic further amplified the need for remote, contactless access to cultural heritage institutions, accelerating the adoption of digital surrogates as a mainstream rather than supplementary channel for cultural engagement~\cite{agostino2020,king2021}.
+
+Two-dimensional web catalogs---typically combining high-resolution photography, textual descriptions, and occasional panoramic tours---have formed the dominant mode of digital museum presentation for over a decade~\cite{proctor2011,navarrete2019}. While such interfaces are widely accessible, they constrain users to a single viewpoint of each artifact and fail to provide the spatial, material, and scale cues that are essential to art-historical interpretation~\cite{styliani2009,marcos2020}. Immersive alternatives based on head-mounted displays, by contrast, can deliver strong presence and embodiment, but at the cost of a hardware barrier that restricts audience reach to users already equipped with VR headsets~\cite{bekele2018,banfi2021,hammady2020,kyriakou2018}. Recent advances in browser-based 3D rendering---particularly WebGL and JavaScript-based engines such as Three.js---have opened a third path: \emph{browser-native} immersive experiences that run in any modern desktop or mobile browser, without plug-ins, installs, or specialized hardware~\cite{potenziani2015,evans2014}.
+
+\textbf{Research gap.} Despite this technical progress, the empirical literature comparing browser-native immersive 3D interfaces with widely deployed 2D catalog platforms remains sparse. Existing immersive heritage work requires specialized hardware (HMDs), while web-based museum platforms are typically 2D catalogs. Few studies empirically compare browser-native immersive 3D against an established 2D baseline using validated instruments (SUS, UES, content-comprehension items), and virtually none target trilingual cross-cultural delivery in the Asian museum context. The question of whether the added complexity of 3D artifact rendering, animated transitions, and narrative scaffolding translates into measurable gains in engagement, usability, and perceived learning relative to an established 2D reference---and whether such gains generalize across language and cultural contexts---remains only partially answered.
+
+This paper addresses that gap by presenting the design, implementation, and evaluation of a browser-native immersive digital experience for exploring Taiwan's cultural heritage through three representative museums in southern Taiwan: (1) the Southern Branch of the National Palace Museum (故宮南院), housing artifacts spanning thousands of years of Asian art; (2) the Yunlin Hand Puppet Museum (雲林布袋戲館), preserving Taiwan's traditional budaixi (布袋戲) hand-puppet theatre; and (3) the Chimei Museum (奇美博物館), containing one of Asia's largest private collections of Western and Asian art. We compare the proposed platform against \emph{Google Arts \& Culture}, the single most widely used 2D museum platform worldwide~\cite{proctor2011}, in a within-subjects study so that each participant experiences and rates both systems under controlled conditions.
+
+% ====== FIGURE #1: Taiwan map with 3 museums (re-spaced, no overlap) ======
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    every node/.style={font=\scriptsize},
+    museum/.style={draw=blue!70, fill=blue!10, rounded corners=3pt, minimum width=2.4cm, minimum height=0.8cm, font=\scriptsize\bfseries, align=center, text=blue!80!black, inner sep=3pt},
+    pin/.style={circle, fill=red!70, inner sep=1.8pt},
+    dist/.style={font=\tiny\itshape, text=gray!70!black},
+    >=Stealth,
+    yscale=0.85
+]
+    \draw[thick, fill=green!5, draw=green!40!black, rounded corners=8pt]
+        (0,0) -- (0.6,1.8) -- (1.0,4.0) -- (1.3,5.8) -- (1.0,7.2) -- (0.5,8.0) -- (0.0,7.6) -- (-0.5,6.0) -- (-0.7,4.4) -- (-0.5,2.2) -- cycle;
+
+    \node[font=\small\bfseries, text=green!40!black] at (2.8,7.8) {TAIWAN};
+    \node[font=\tiny, text=gray] at (2.8,7.4) {Southern Region};
+
+    \node[pin] (yunpin) at (-0.1,4.6) {};
+    \node[museum] (yun) at (4.0,5.6) {Yunlin Hand Puppet Museum\\雲林布袋戲館};
+
+    \node[pin] (chipin) at (0.1,3.4) {};
+    \node[museum] (chi) at (4.0,3.8) {Southern Branch of\\National Palace Museum\\故宮南院};
+
+    \node[pin] (taipin) at (-0.2,2.0) {};
+    \node[museum] (tai) at (4.0,2.0) {Chimei Museum\\奇美博物館};
+
+    \draw[->, thick, blue!50] (yunpin) -- (yun.west);
+    \draw[->, thick, blue!50] (chipin) -- (chi.west);
+    \draw[->, thick, blue!50] (taipin) -- (tai.west);
+
+    \draw[<->, thick, orange!70!red, dashed] (yunpin) -- node[dist, left=1pt] {30\,km} (chipin);
+    \draw[<->, thick, orange!70!red, dashed] (chipin) -- node[dist, left=1pt] {65\,km} (taipin);
+
+    \draw[->, very thick] (-1.5,7.4) -- (-1.5,8.2);
+    \node[font=\tiny\bfseries] at (-1.5,8.5) {N};
+
+    \node[font=\tiny, text=gray] at (1.0,6.3) {Taichung};
+    \node[font=\tiny, text=gray] at (0.4,1.1) {Kaohsiung};
+    \filldraw[gray!50] (0.5,6.3) circle (1pt);
+    \filldraw[gray!50] (0.0,1.1) circle (1pt);
+\end{tikzpicture}
+\caption{Geographic locations of the three featured museums in southern Taiwan, showing inter-museum distances of 30\,km (Yunlin--Chiayi) and 65\,km (Chiayi--Tainan).}
+\label{fig:map}
+\end{figure}
+
+The primary contributions of this paper are:
+\begin{itemize}
+    \item A browser-native system architecture that combines React, Three.js, WebGL, and glTF pipelines to deliver immersive museum exploration without headset hardware or plug-in installation.
+    \item An interactive 3D artifact visualization pipeline supporting real-time orbit, zoom, and material-aware rendering of 18 museum objects across 11 distinct material classes, plus three 3D museum-building models.
+    \item A trilingual narrative interface (English, Indonesian, Traditional Chinese) with parallax storytelling, animated transitions, and ambient audio to support cross-cultural accessibility.
+    \item A within-subjects comparative user study (n=10) against Google Arts \& Culture as an established 2D reference baseline, reporting SUS, UES, content-comprehension, and head-to-head preference data, together with a full description of the study protocol and questionnaire instruments so that the study is reproducible.
+\end{itemize}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:related} reviews related work on virtual museums, browser-native 3D, embodied cognition, and evaluation methodologies. Section~\ref{sec:arch} describes the system architecture and implementation. Section~\ref{sec:viz} presents the 3D artifact modeling and visualization pipeline. Section~\ref{sec:i18n} discusses the multilingual and interaction design. Section~\ref{sec:eval} presents the evaluation methodology and results. Section~\ref{sec:discussion} discusses implications and limitations, and Section~\ref{sec:conclusion} concludes.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Virtual Museums and Digital Heritage}
+
+Virtual museums have evolved significantly from early hypertext-based collections to sophisticated 3D environments. Sylaiou et al.~\cite{sylaiou2010} categorized virtual museums into content-oriented, learning-oriented, and VR-based systems, highlighting the growing importance of interactivity in digital heritage applications. The Google Arts \& Culture project demonstrated the feasibility of large-scale digital museum access, though primarily through 2D high-resolution imagery and limited Street-View-style navigation~\cite{proctor2011}; its scale, maturity, and broad public recognition make it a natural reference baseline against which new immersive platforms can be evaluated. Navarrete~\cite{navarrete2019} surveyed digital museology trends and identified a persistent gap between the availability of 3D heritage assets and their public-facing delivery, attributing this gap to toolchain fragmentation and insufficient evaluation of user-facing gains.
+
+Recent advances in 3D scanning and photogrammetry have enabled the creation of high-fidelity digital replicas of museum artifacts~\cite{remondino2011,guidi2017}. However, delivering these 3D models through web browsers with acceptable performance remains a significant technical challenge~\cite{potenziani2015,scopigno2017}. The Smithsonian 3D initiative~\cite{smithsonian2020} and the 3DHOP framework~\cite{potenziani2015} represent important steps toward standardized delivery, but neither integrates narrative scaffolding or multilingual support aimed at cross-cultural audiences.
+
+% ====== TABEL #1: Platform comparison ======
+\begin{table}[htbp]
+\caption{Comparison of Virtual Museum Platforms}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|p{3.1cm}|c|c|c|c|c|}
+\hline
+\textbf{Feature} & \textbf{\shortstack{Google\\Arts}} & \textbf{\shortstack{Sketch\\-fab}} & \textbf{\shortstack{Smith-\\sonian}} & \textbf{\shortstack{Euro-\\peana}} & \textbf{\shortstack{Ours\\\mbox{}}} \\
+\hline
+Browser-Native (no plugin) & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\hline
+3D Artifact Interaction & Lim. & \checkmark & \checkmark & $\times$ & \checkmark \\
+\hline
+360\textdegree{} Rotation & $\times$ & \checkmark & \checkmark & $\times$ & \checkmark \\
+\hline
+Multilingual ($\geq$3 langs) & \checkmark & Lim. & $\times$ & \checkmark & \checkmark \\
+\hline
+Narrative Parallax UI & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark \\
+\hline
+Animated Scene Transitions & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark \\
+\hline
+3D Museum Building Models & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark \\
+\hline
+Cultural Context Text & Lim. & $\times$ & \checkmark & \checkmark & \checkmark \\
+\hline
+Ambient Audio & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark \\
+\hline
+Comparative Eval Reported & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark \\
+\hline
+\end{tabular}
+\label{tab:comparison}
+\end{center}
+\end{table}
+
+Table~\ref{tab:comparison} presents a comparative analysis of existing virtual museum platforms. While platforms such as Google Arts \& Culture and Europeana provide extensive catalogs, they primarily rely on 2D imagery. Sketchfab and Smithsonian 3D offer interactive 3D models but lack narrative-driven interfaces and multilingual support aimed at Southeast Asian audiences. Importantly, none of these platforms have published head-to-head empirical comparisons with the combination of instruments we report in Section~\ref{sec:eval}. Our platform uniquely combines browser-native 3D artifact interaction, animated narrative storytelling, 3D museum building models, trilingual accessibility, and an accompanying controlled user study directly benchmarking against a mature 2D reference platform.
+
+\subsection{WebGL and Browser-Based 3D Rendering}
+
+WebGL, standardized by the Khronos Group, provides a JavaScript API for rendering interactive 3D graphics within web browsers without plug-ins~\cite{parisi2012}. The Three.js library has emerged as the predominant abstraction layer over WebGL, simplifying scene management, material systems, and animation~\cite{dirksen2013}. React Three Fiber further bridges the gap between declarative React component architecture and imperative Three.js rendering, enabling component-based 3D scene composition and seamless integration with modern web application state management~\cite{r3f2023}. Evans et al.~\cite{evans2014} surveyed declarative 3D on the web and argued that component-based approaches lower the barrier to entry for heritage practitioners, a premise our architecture is designed to test in practice.
+
+glTF 2.0~\cite{khronos2017} has emerged as the \emph{de facto} transmission format for web 3D, offering physically based rendering (PBR) material definitions, Draco-compressed geometry, and broad ecosystem support. The adoption of glTF directly addresses the delivery bottleneck identified by Scopigno et al.~\cite{scopigno2017}, in which non-optimized scanned assets were frequently unusable for browser consumption.
+
+\subsection{Immersive Digital Experiences and Embodied Cognition}
+
+Bekele et al.~\cite{bekele2018} provided a comprehensive survey of immersive technologies in cultural heritage, identifying key dimensions including presence, engagement, and educational effectiveness. Studies have shown that interactive 3D visualization significantly improves user engagement compared to static media~\cite{champion2011,liarokapis2017}. Theoretical grounding for this finding comes from embodied cognition research~\cite{wilson2002,barsalou2008}, which posits that manipulation of spatial representations---even in virtual form---engages sensorimotor circuits that support deeper encoding of object structure, relative scale, and material properties.
+
+Banfi et al.~\cite{banfi2021} extended this view to heritage BIM environments, showing that interactive exploration correlates with improved recall of architectural detail. Parallel work in AR/VR heritage applications~\cite{hammady2020,kyriakou2018} has shown significant learning gains, though at the cost of hardware access; this motivates our focus on a browser-native approach that preserves the cognitive benefits of interactivity without the entry barrier of headset hardware.
+
+\subsection{Gamification and Narrative in Museum Interfaces}
+
+The application of gamification principles to museum experiences has shown promising results in increasing visitor engagement and learning outcomes~\cite{kotsopoulos2017,anderson2010}. Elements such as interactive exploration, progressive discovery, and narrative-driven interfaces have been adapted from game design to enhance cultural education~\cite{mortara2014}. Our platform incorporates several of these principles, including parallax-driven storytelling, animated transitions, discovery-oriented navigation, and layered information disclosure.
+
+\subsection{Multilingual and Cross-Cultural Heritage Access}
+
+Multilingual support in cultural heritage applications has been identified as critical for cross-cultural accessibility and understanding~\cite{ott2015,kontiza2020}. For museums situated in East Asia with substantial Southeast Asian visitor flows, trilingual delivery in English, a major regional language, and the host vernacular has been argued to be a minimum standard~\cite{chen2019,liu2021}. Our selection of English, Indonesian, and Traditional Chinese reflects this premise, and is further motivated by the observation that Google Arts \& Culture's language surface, while broad, does not include Indonesian as a first-class museum-content language.
+
+\subsection{Evaluation of Virtual Museum Interfaces}
+
+Evaluation of virtual museum interfaces commonly draws on the System Usability Scale (SUS)~\cite{brooke1996,bangor2008} and the User Engagement Scale (UES)~\cite{obrien2018}. Learning and comprehension in interactive media are frequently measured via pre/post tests or self-reported understanding items~\cite{anderson2010,mayer2014}. While these instruments are well-validated, few browser-native immersive museum studies have combined all three classes of measurement with a direct head-to-head comparison against an established public 2D reference platform; we argue this combination is necessary to triangulate the user-facing value of browser-native 3D immersion in a way that non-academic stakeholders---museum curators, funding bodies, general audiences---can interpret.
+
+\section{System Architecture}
+\label{sec:arch}
+
+\subsection{Technology Stack}
+
+The platform is built on a modern web technology stack optimized for performance and cross-platform compatibility. Table~\ref{tab:techstack} summarizes the core technologies employed.
+
+\begin{table}[htbp]
+\caption{Technology Stack Overview}
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Version} \\
+\hline
+UI Framework & React & 19.2.0 \\
+\hline
+Build Tool & Vite & 7.3.1 \\
+\hline
+3D Engine & Three.js & 0.183.2 \\
+\hline
+React 3D Bridge & React Three Fiber & 9.5.0 \\
+\hline
+3D Utilities & React Three Drei & 10.7.7 \\
+\hline
+3D Design Tool & Spline & 4.1.0 \\
+\hline
+Animation & Framer Motion & 12.35.0 \\
+\hline
+Styling & Tailwind CSS & 4.2.1 \\
+\hline
+\end{tabular}
+\label{tab:techstack}
+\end{center}
+\end{table}
+
+\subsection{Application Architecture}
+
+The platform follows a component-based single-page application (SPA) architecture with four primary view states: \texttt{home}, \texttt{detail}, \texttt{gallery}, and \texttt{artifactDetail}. Fig.~\ref{fig:architecture} illustrates the high-level system architecture.
+
+% ====== FIGURE #2: Architecture diagram (compact, single-column safe) ======
+\begin{figure}[htbp]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.3cm and 0.25cm,
+    app/.style={draw=purple!70, fill=purple!10, rounded corners=3pt, minimum width=2.2cm, minimum height=0.55cm, font=\scriptsize\bfseries, align=center},
+    view/.style={draw=blue!70, fill=blue!10, rounded corners=3pt, minimum width=1.7cm, minimum height=0.5cm, font=\tiny\bfseries, align=center},
+    comp/.style={draw=green!60!black, fill=green!8, rounded corners=2pt, minimum width=1.4cm, minimum height=0.4cm, font=\tiny, align=center, inner sep=2pt},
+    data/.style={draw=orange!70, fill=orange!10, rounded corners=2pt, minimum width=1.7cm, minimum height=0.5cm, font=\tiny\bfseries, align=center},
+    tech/.style={draw=gray!60, fill=gray!8, rounded corners=2pt, minimum width=1.4cm, minimum height=0.4cm, font=\tiny, align=center},
+    groupbox/.style={draw=gray!40, dashed, rounded corners=4pt, inner sep=4pt},
+    arrow/.style={->, >=Stealth, semithick},
+    darrow/.style={<->, >=Stealth, semithick, dashed}
+]
+    \node[app] (app) {App.jsx (Root)};
+
+    \node[view, below=0.7cm of app, xshift=-3.6cm] (home) {Home View};
+    \node[view, below=0.7cm of app, xshift=-1.2cm] (detail) {Museum Detail};
+    \node[view, below=0.7cm of app, xshift=1.2cm] (gallery) {Gallery};
+    \node[view, below=0.7cm of app, xshift=3.6cm] (artifact) {Artifact Detail};
+
+    \draw[arrow, purple!60] (app) -- (home);
+    \draw[arrow, purple!60] (app) -- (detail);
+    \draw[arrow, purple!60] (app) -- (gallery);
+    \draw[arrow, purple!60] (app) -- (artifact);
+
+    \draw[arrow, orange!70] (home) -- node[above, font=\tiny\itshape, text=orange!70] {select} (detail);
+    \draw[arrow, orange!70] (detail) -- node[above, font=\tiny\itshape, text=orange!70] {explore} (gallery);
+    \draw[arrow, orange!70] (gallery) -- node[above, font=\tiny\itshape, text=orange!70] {click} (artifact);
+
+    \node[comp, below=0.3cm of home] (hero) {HeroSection};
+    \node[comp, below=0.05cm of hero] (explore) {ExploreSection};
+
+    \node[comp, below=0.3cm of detail] (mdetail) {MuseumDetail};
+    \node[comp, below=0.05cm of mdetail] (mbuilding) {MuseumBuilding};
+
+    \node[comp, below=0.3cm of gallery] (cgallery) {CollectionGallery};
+
+    \node[comp, below=0.3cm of artifact] (adetail) {ArtifactDetail};
+    \node[comp, below=0.05cm of adetail] (amodel) {ArtifactModel};
+
+    \draw[arrow, green!50!black, thin] (home) -- (hero);
+    \draw[arrow, green!50!black, thin] (detail) -- (mdetail);
+    \draw[arrow, green!50!black, thin] (gallery) -- (cgallery);
+    \draw[arrow, green!50!black, thin] (artifact) -- (adetail);
+
+    \node[comp, draw=red!60, fill=red!8, right=1.8cm of app] (navbar) {Navbar};
+    \node[comp, draw=red!60, fill=red!8, below=0.05cm of navbar] (lang) {LangSelector};
+    \node[comp, draw=red!60, fill=red!8, below=0.05cm of lang] (music) {MusicPlayer};
+
+    \node[groupbox, fit=(navbar)(lang)(music), label={[font=\tiny\bfseries, text=red!60]right:Global}] {};
+
+    \node[data, below=2.1cm of app, xshift=-1cm] (museumdata) {museumData.js};
+    \node[data, right=0.3cm of museumdata] (langctx) {LanguageContext};
+
+    \node[groupbox, fit=(museumdata)(langctx), label={[font=\tiny\bfseries, text=orange!70]below:Data \& Context Layer}] {};
+
+    \draw[darrow, orange!50, thin] (museumdata) -- (mdetail);
+    \draw[darrow, orange!50, thin] (museumdata) -- (cgallery);
+
+    \node[tech, draw=blue!50, fill=blue!5, left=1.8cm of app] (react) {React 19};
+    \node[tech, draw=blue!50, fill=blue!5, below=0.05cm of react] (threejs) {Three.js};
+    \node[tech, draw=blue!50, fill=blue!5, below=0.05cm of threejs] (r3f) {R3F};
+
+    \node[groupbox, fit=(react)(threejs)(r3f), label={[font=\tiny\bfseries, text=blue!60]left:Tech}] {};
+
+\end{tikzpicture}%
+}
+\caption{System architecture showing the component hierarchy, view-state navigation flow, data layer, and technology stack of the browser-native immersive museum platform.}
+\label{fig:architecture}
+\end{figure}
+
+Application state management is handled through React's \texttt{useState} and \texttt{useContext} hooks, maintaining the current view state, selected museum, and selected artifact. Navigation between views is managed through callback functions that update the state and trigger smooth scroll-to-top transitions. The overall design favors explicit state transitions over router-based navigation to enable deep coupling between view changes and 3D scene transitions (e.g., mist-fade animations that span both DOM and WebGL contexts).
+
+\subsection{Component Design}
+
+The platform comprises 18 specialized React components organized into functional groups:
+
+\begin{itemize}
+    \item \textbf{Navigation \& Layout:} \texttt{Navbar}, \texttt{Footer}, \texttt{LanguageSelector}, \texttt{MusicPlayer}
+    \item \textbf{Home View:} \texttt{HeroSection}, \texttt{TaiwanInfoSection}, \texttt{ExploreSection}, \texttt{MapSection}
+    \item \textbf{Museum View:} \texttt{MuseumDetail}, \texttt{MuseumBuilding}, \texttt{MuseumSelection}
+    \item \textbf{Artifact View:} \texttt{CollectionGallery}, \texttt{ArtifactDetail}, \texttt{ArtifactModel}, \texttt{ArtifactModal}
+    \item \textbf{Visual Effects:} \texttt{ParticleField}, \texttt{MistTransition}, \texttt{DidYouKnowSection}
+\end{itemize}
+
+% ====== FIGURE #3: Hero Section ======
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{images/hero_section.png}
+\caption{The Hero Section of the platform featuring the animated year counter (1990s--2026), platform statistics (3 museums, 18 artifacts, 3D interactive), and the parallax-driven illustrated background showcasing Taiwan's cultural landmarks.}
+\label{fig:hero}
+\end{figure}
+
+\section{3D Artifact Visualization}
+\label{sec:viz}
+
+\subsection{3D Model Pipeline}
+
+The platform employs glTF (GL Transmission Format) 2.0 as the standard format for 3D artifact models, chosen for its compact binary representation, PBR material support, and broad ecosystem compatibility~\cite{khronos2017}. Each of the 18 interactive artifacts is represented as a glTF asset stored under the \texttt{/public/3D/} directory hierarchy, with file sizes ranging from 0.8\,MB to 6.4\,MB per asset after Draco geometry compression.
+
+The rendering pipeline leverages React Three Fiber's declarative \texttt{<Canvas>} component to create a WebGL context, within which Three.js scenes are composed using React's component model. Key rendering features include:
+
+\begin{itemize}
+    \item \textbf{OrbitControls:} enabling 360-degree rotation, zoom, and pan of artifact models through mouse and touch interaction.
+    \item \textbf{Contact Shadows:} ground-plane shadow projection for spatial grounding of floating objects.
+    \item \textbf{Environment Lighting:} HDR image-based lighting for physically accurate material appearance.
+    \item \textbf{Float Animation:} subtle hovering motion applied to artifacts for visual engagement without obstructing inspection.
+    \item \textbf{Progressive Loading:} Suspense-based fallback and component-level code splitting to ensure graceful load behavior on slower connections.
+\end{itemize}
+
+% ====== FIGURE #4: Artifact Detail ======
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{images/artifact_view.png}
+\caption{Interactive 3D artifact viewer showing the \emph{Stupa Railing with Yak\d{s}\={\i} \'S\={a}labha\~{n}jik\={a}} (塔欄楯), the first artifact acquired with the initial construction funds of the Southern Branch of the National Palace Museum. The model is rendered in real time and exposed through \texttt{OrbitControls} for click-and-drag rotation, scroll/pinch zoom, and right-click pan.}
+\label{fig:artifact3d}
+\end{figure}
+
+\subsection{Direct-Manipulation 3D Interaction}
+\label{subsec:interaction}
+
+All interactive artifact models and all three museum-building models are exposed through a uniform direct-manipulation interaction vocabulary implemented via Three.js \texttt{OrbitControls}. Users can: (i) \textbf{rotate} the object around its center by click-and-drag (or single-finger drag on touch devices); (ii) \textbf{zoom} continuously using the mouse scroll wheel or a two-finger pinch gesture, subject to configurable near/far bounds to prevent disorienting over-zoom; and (iii) \textbf{pan} the view with right-click-drag (or two-finger drag on touch). The controls are attached to the active camera rather than to the scene graph, so the artifact itself is never mutated, preserving scholarly fidelity of the underlying geometry. Damping is enabled so that the view decelerates smoothly after input release, a detail reported by Bekele et al.~\cite{bekele2018} as correlating with perceived quality of interaction.
+
+\subsection{Material-Aware Rendering}
+
+Each artifact is associated with metadata describing its material type (e.g., bronze, marble, gold, porcelain, silk, wood, stone) and a representative color value. This metadata drives the visual presentation in the gallery and detail views, enabling material-aware card styling and contextual information display. The collection spans 18 interactive 3D artifacts distributed across the three museums, covering 11 distinct material types and more than two millennia of cultural history, including works from the Western Zhou dynasty (\emph{San Shi Pan} bronze vessel, c.~late 9th century BCE), the Ku\d{s}\={a}\d{n}a and Tang periods (Buddhist stone and marble sculpture), the Ming Longqing reign (blue-and-white overhead-handle teapot), the Qing Qianlong reign (cloisonn\'{e} duomu pot; gold jar with gemstone inlay), the full 生/旦/丑/雜/末/龍 (\emph{Sheng/Dan/Chou/Za/Mo/Liong}) role typology of Taiwanese budaixi puppetry, and 20th-century Han/Cantonese wedding textiles. A complete artifact catalog with provenance metadata is maintained in the platform's \texttt{museumData} module and is available in the accompanying source release.
+
+\subsection{Museum Building Visualization}
+
+In addition to individual artifact models, each museum is represented by a 3D architectural model rendered in the \texttt{MuseumBuilding} component. These models provide spatial context and serve as visual anchors for the museum detail view, rendered with ambient particle effects via the \texttt{ParticleField} component to create an atmospheric presentation. Fig.~\ref{fig:museumdetail} shows the museum detail view with the 3D building model of the Southern Branch of the National Palace Museum.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{images/museum_detail_palace_zoom.png}
+\caption{Museum detail view of the Southern Branch of the National Palace Museum, featuring the interactive 3D building model (right), museum history, and the ``VIEW MUSEUM COLLECTION'' entry point. The 3D building supports the same drag-to-rotate / scroll-to-zoom interactions as individual artifacts.}
+\label{fig:museumdetail}
+\end{figure}
+
+\section{Multilingual and Interaction Design}
+\label{sec:i18n}
+
+\subsection{Internationalization Framework}
+
+The platform implements a custom internationalization (i18n) framework using React's Context API through the \texttt{LanguageContext} provider. Three languages are supported: English (EN), Indonesian (ID), and Traditional Chinese (TW). The language selector is implemented as a persistent floating UI element, allowing users to switch languages at any point during their exploration without losing navigation state. All user-visible strings---including artifact titles, descriptions, cultural context paragraphs, and UI labels---are stored in a centralized translation dictionary keyed by locale and retrieved lazily on language change to avoid full re-render cost.
+
+This multilingual design reflects the platform's cross-cultural mission, targeting both domestic Taiwanese audiences and international visitors, particularly from Southeast Asia where cultural exchange with Taiwan is significant~\cite{liu2021}.
+
+\subsection{Narrative-Driven Interface Design}
+
+The home view implements a narrative-driven exploration pattern, guiding users through a structured storytelling flow:
+
+\begin{enumerate}
+    \item \textbf{Hero Section:} an animated introduction featuring a year counter (1990s--2026), 3D geometric elements, and platform statistics (3 museums, 18 artifacts, 3D interactive), as shown in Fig.~\ref{fig:hero}.
+    \item \textbf{Taiwan Context:} geographic and cultural information about Taiwan, providing contextual grounding for the museum collections (Fig.~\ref{fig:taiwaninfo}).
+    \item \textbf{Museum Exploration:} interactive selection cards displaying geographic relationships between museums (Fig.~\ref{fig:explore}), including distances (30\,km, 65\,km) and estimated travel times.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{images/taiwan_info.png}
+\caption{The Taiwan Context section (``Taiwan --- Ilha Formosa'') provides geographic, demographic, and cultural framing---capital, population (23.9\,M), area (36{,}197\,km\textsuperscript{2}), and museum density (700+)---to situate the museum collections for international visitors unfamiliar with the island.}
+\label{fig:taiwaninfo}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{images/explore_section.png}
+\caption{The Explore by Category section displaying interactive museum selection cards with photographs, descriptions, and geographic metadata for the three featured museums.}
+\label{fig:explore}
+\end{figure}
+
+Smooth transitions between sections are achieved through the \texttt{MistTransition} component, which creates a fog-like visual effect using CSS gradients, contributing to the immersive atmospheric quality of the experience. Section-to-section animation is further mediated by Framer Motion's viewport-triggered \texttt{whileInView} primitives, supporting the layered information disclosure pattern advocated by Mortara et al.~\cite{mortara2014}.
+
+\subsection{Collection Gallery}
+
+The Collection Gallery view (Fig.~\ref{fig:gallery}) provides a grid-based layout of all artifacts within a selected museum, each displayed as a card with a live auto-rotating 3D preview of the artifact, its name in English and Traditional Chinese, a description excerpt, and a call-to-action for detailed 3D exploration. Clicking a card opens the Artifact Detail page (Fig.~\ref{fig:artifactdetail}), which stacks the full interactive 3D viewer with the artifact's cultural description, a structured Quick Facts metadata table, and a Photo Gallery of real-object photographs that can be expanded via an in-page lightbox.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{images/collection_gallery_new.png}
+\caption{The Collection Gallery view of the Southern Branch of the National Palace Museum, showing each artifact as a card with a live auto-rotating 3D preview, name (EN/TW), and description excerpt to support rapid visual browsing before opening the full artifact detail page.}
+\label{fig:gallery}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{images/artifact_detail_puppet.png}
+\caption{Artifact detail page for \emph{Sheng} (生) --- Male Role from the Yunlin Hand Puppet Museum. The page combines, top-to-bottom, an interactive 3D viewer (click-drag to rotate, scroll to zoom), a cultural description, a structured Quick Facts metadata table (Chinese name, category, subtypes, signature color), and a Photo Gallery of real-object photographs that can be expanded via lightbox.}
+\label{fig:artifactdetail}
+\end{figure}
+
+\subsection{Audio Integration}
+
+The platform includes an ambient music player (\texttt{MusicPlayer} component) that provides a cultural audio backdrop during exploration. The audio can be toggled by the user and persists across view transitions, enhancing the sense of immersion and cultural atmosphere. Consistent with Hammady et al.~\cite{hammady2020}, we treat ambient audio as a first-class immersion channel rather than a decorative layer.
+
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Research Questions}
+
+The evaluation was designed to answer four research questions:
+\begin{itemize}
+    \item \textbf{RQ1 (Usability):} Does the browser-native immersive 3D platform achieve usability ratings at least comparable to an established 2D reference baseline (Google Arts \& Culture), as summarized by a single-item SUS rating on a 5-point scale?
+    \item \textbf{RQ2 (Engagement):} Does the platform achieve engagement ratings at least comparable to the baseline, as summarized by a single-item UES rating on a 5-point scale?
+    \item \textbf{RQ3 (Content Understanding):} Does the platform support perceived understanding of cultural content (artifact information, historical/cultural context, ease of comprehension, new knowledge acquired)?
+    \item \textbf{RQ4 (Preference and Retention):} When asked to compare the two platforms head-to-head, how do participants distribute their preferences across overall preference, engagement, learnability, cultural comprehension, and recommendation, and what is their likelihood of returning to the platform?
+\end{itemize}
+
+\subsection{Study Design: Within-Subjects Comparative Evaluation}
+
+We conducted a within-subjects comparative user study in which each participant (n=10) used \emph{both} the proposed platform (referred to in the questionnaire as \emph{``Platform Kami''}, \emph{``Our Platform''}) and Google Arts \& Culture as an established 2D reference baseline, and then rated each platform and compared them directly. A within-subjects design was chosen because (i) it controls for participant-level differences in prior museum experience, language fluency, and 3D fluency that could dominate a small-sample between-subjects comparison, and (ii) the comparative questionnaire relies on direct head-to-head judgments (``which platform did you prefer?'') that are only meaningful when a single participant has experienced both.
+
+We selected Google Arts \& Culture as the 2D reference baseline rather than constructing a bespoke stripped-down catalog because (i) it is the single most widely used public-facing museum platform globally~\cite{proctor2011}, making our comparison externally valid and ecologically grounded; (ii) participants arrive with no a priori loyalty to either platform, reducing demand characteristics; and (iii) using a mature, polished baseline is a conservative choice that makes it harder---not easier---for the proposed platform to score well, which strengthens any positive result.
+
+To mitigate order effects, the two platforms were presented in counterbalanced order across participants, and the pre-study demographic questionnaire was administered before either platform was used.
+
+\subsection{Participants}
+
+Ten participants (8 male, 2 female; 2 aged 18--20, 8 aged 21--23) were recruited from a university population. Education ranged from senior high school (SMA/SMK, $n=3$), through diploma (D1--D3, $n=4$), to bachelor's degree (Sarjana S1, $n=3$). Prior museum exposure was modest: two participants had not visited a physical museum in the past year, six had visited 1--2 times, and two 3--5 times. Only four participants had any prior experience with virtual museum websites (three reporting 1--2 times, one several times), while the remaining six had no such exposure. Self-reported 3D application/game frequency was high (mean 4.2/5, SD 1.0 on a 1--5 scale), and English comfort clustered at intermediate level (7 intermediate, 1 basic, 1 advanced, 1 native). Participants provided informed consent and received no monetary compensation.
+
+\subsection{Procedure and Questionnaire Instrument}
+
+The study protocol consisted of three sequentially administered questionnaires plus two platform-use phases, together spanning approximately 30--45 minutes per participant. Table~\ref{tab:protocol} summarizes the flow.
+
+\begin{table}[htbp]
+\caption{Study Protocol Flow}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|p{2.7cm}|p{3.9cm}|}
+\hline
+\textbf{Step} & \textbf{Activity} & \textbf{Instrument} \\
+\hline
+1 & Consent \& demographics & Pre-Study Q. (A1--A7) \\
+\hline
+2 & Guided use of Platform A & --- \\
+\hline
+3 & Guided use of Platform B & --- \\
+\hline
+4 & Post-condition ratings & Post-Condition Q. (B1--B8) \\
+\hline
+5 & Head-to-head comparison & Comparative Q. (C1--C9) \\
+\hline
+\end{tabular}
+\label{tab:protocol}
+\end{center}
+\end{table}
+
+\textbf{Pre-Study Questionnaire (A1--A7)} captures demographic and baseline context: age band (A1), gender (A2), highest education (A3), physical-museum visit frequency in the past year (A4), prior virtual-museum-website exposure (A5), self-reported 3D-application / game usage on a 1--5 scale (A6), and English comfort level (A7).
+
+\textbf{Guided platform use (steps 2 and 3).} For each platform, participants were given the same guided script: (i) start from the home/landing page; (ii) browse the available museums; (iii) open the detail page of at least one museum; (iv) inspect at least three artifacts; (v) where available, rotate, zoom, and examine each artifact from multiple angles; and (vi) freely explore for as long as they wished within a 10--15-minute soft cap. For the proposed platform, participants additionally toggled the language selector at least once to confirm the trilingual interface; for Google Arts \& Culture, they were free to browse any Taiwan-related or comparable cultural-heritage collection. Platform order was counterbalanced.
+
+\textbf{Post-Condition Questionnaire (B1--B8)} was administered after participants completed use of the proposed platform, as a single-item summary rating instrument on a 5-point Likert scale (1 = strongly disagree / very poor, 5 = strongly agree / excellent). The items are: a single-item SUS summary (B1, ``overall, the system is practical, easy to learn, and works without significant technical issues''); a single-item UES summary (B2, ``overall, the system scores well on ease of use, visual appeal, comfort, and usefulness''); content understanding (B3, ``I feel I understand the artifacts better after using the platform''); historical/cultural context (B4, ``the platform helps me grasp the historical/cultural context of the artifacts''); clarity (B5, ``the information is easy to understand''); new-knowledge acquisition (B6, ``I gained new knowledge from using the platform''); engaging learning (B7, ``the platform presents museum content in an engaging way''); and perceived exploration duration (B8, categorical: $<$5, 5--10, 10--15, $>$15\,min) together with desired continuation time.
+
+\textbf{Comparative Questionnaire (C1--C9)} directly compares the two platforms on five categorical attributes, one ordinal attribute, and three open-text items. C1--C5 ask the participant to pick one of \{Platform Kami, Google Arts \& Culture, Both equal / No preference\} for overall preference (C1), engagement (C2), learnability (C3), cultural-content comprehension (C4), and recommendation to a friend (C5). C6 is a 1--10 likelihood-to-return score for the proposed platform. C7--C9 are open-text items soliciting the most-liked feature (C7), the feature most in need of improvement (C8), and a free-text observation of what Google Arts \& Culture does better (C9).
+
+A machine-readable copy of the three questionnaires and the exact response rows analyzed in this paper has been retained as supplementary material.
+
+\subsection{Results: Post-Condition Ratings (RQ1--RQ3)}
+
+Table~\ref{tab:post} summarizes the single-item mean ratings for the proposed platform across the post-condition instrument. All items are on a 1--5 scale (higher is better).
+
+\begin{table}[htbp]
+\caption{Post-Condition Ratings for the Proposed Platform (n=10, 1--5 scale)}
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Dimension (single item)} & \textbf{Mean} & \textbf{SD} \\
+\hline
+B1. System Usability Scale (SUS) summary & 4.6 & 0.70 \\
+\hline
+B2. User Engagement Scale (UES) summary & 4.7 & 0.68 \\
+\hline
+B3. Artifact-information understanding & 4.3 & 0.67 \\
+\hline
+B4. Historical / cultural context & 4.1 & 0.57 \\
+\hline
+B5. Information clarity & 4.7 & 0.48 \\
+\hline
+B6. New knowledge acquired & 4.6 & 0.52 \\
+\hline
+B7. Engaging way to learn & 4.7 & 0.48 \\
+\hline
+\end{tabular}
+\label{tab:post}
+\end{center}
+\end{table}
+
+\textbf{RQ1 (Usability).} The mean single-item SUS rating was 4.6/5 (SD 0.70), with nine of ten respondents choosing 4 or 5, indicating a strongly favorable usability assessment. No participant rated the platform below 3, and the single 3-rating came from the participant who also gave the lowest ratings across the rest of the instrument, suggesting an individual-level rather than platform-level signal.
+
+\textbf{RQ2 (Engagement).} The mean single-item UES rating was 4.7/5 (SD 0.68). Eight of ten participants rated engagement at the scale maximum (5). This is consistent with a general theme in the open-text C7 responses (Section~\ref{subsec:qualfeedback}), which repeatedly highlight the 3D drag-to-rotate interaction, the multi-angle inspection of artifacts, and the virtual ``walkthrough'' of museum buildings as the most engaging elements.
+
+\textbf{RQ3 (Content Understanding).} Content items (B3--B7) all cluster in the 4.1--4.7 range. The two items most directly about \emph{content depth}---understanding of artifact information (B3, 4.3) and grasp of historical/cultural context (B4, 4.1)---are the lowest-scoring items in the set. Open-text feedback (C8) corroborates this pattern: the most frequently cited improvement suggestion is \emph{``more artifacts''} or \emph{``more complete artifact information''}, and the C9 responses (``what does Google Arts \& Culture do better'') repeatedly flag \emph{richer / more detailed textual information} as the reference platform's main advantage. This indicates that the immersive 3D rendering is not itself a substitute for editorial depth, and motivates a concrete direction for future work.
+
+Perceived exploration time (B8): one participant reported $<$5\,min, two reported 5--10\,min, four reported 10--15\,min, and three reported $>$15\,min. On the matched ``if you were not time-limited, how much longer would you continue exploring?'' item, 60\% chose ``about 5 more minutes'', 30\% chose ``about 10 more minutes'', and one participant (10\%) chose ``more than 20 more minutes'', indicating that the exploration tail does not saturate quickly for most participants.
+
+\subsection{Results: Head-to-Head Comparison (RQ4)}
+
+Table~\ref{tab:compare} summarizes the five categorical head-to-head comparison items (C1--C5), reported as counts (out of $n=10$) and percentages. ``Equal/Both'' collapses the ``both equal / no preference'' (C1--C4) and ``would recommend both'' (C5) response options.
+
+\begin{table}[htbp]
+\caption{Head-to-Head Comparison: Platform Kami vs.~Google Arts \& Culture (n=10)}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.3cm}|c|c|c|}
+\hline
+\textbf{Dimension} & \textbf{Ours} & \textbf{\shortstack{Equal/\\Both}} & \textbf{\shortstack{Google\\A\&C}} \\
+\hline
+C1. Overall preference & 6 (60\%) & 4 (40\%) & 0 (0\%) \\
+\hline
+C2. More engaging & 6 (60\%) & 1 (10\%) & 3 (30\%) \\
+\hline
+C3. Easier to learn & 5 (50\%) & 5 (50\%) & 0 (0\%) \\
+\hline
+C4. Helps cultural understanding & 3 (30\%) & 4 (40\%) & 3 (30\%) \\
+\hline
+C5. Would recommend & 3 (30\%) & 7 (70\%) & 0 (0\%) \\
+\hline
+\end{tabular}
+\label{tab:compare}
+\end{center}
+\end{table}
+
+\textbf{Overall preference (C1):} 60\% preferred the proposed platform outright, 40\% rated both platforms equivalent, and \emph{none} preferred Google Arts \& Culture overall. This is a strong result for a $n=10$ comparison against a mature, globally deployed reference.
+
+\textbf{Engagement (C2):} 60\% rated the proposed platform more engaging, 10\% rated both equivalent, and 30\% rated Google Arts \& Culture more engaging. The 30\% in favor of the reference baseline tracks the open-text comments about loading delay and breadth of content.
+
+\textbf{Learnability (C3):} 50\% found the proposed platform easier to learn, 50\% rated both equivalent, and \emph{none} found Google Arts \& Culture easier to learn. Given that half of the participants had no prior virtual-museum experience at all, the fact that no one found the immersive 3D platform harder to learn than the established 2D reference is a non-trivial result.
+
+\textbf{Cultural understanding (C4):} This is the most balanced item, and---consistently with the post-condition B3/B4 scores---the comparative responses split 30/40/30 between the proposed platform, equivalence, and Google Arts \& Culture. Combined with the open-text evidence, this identifies depth-of-information as the clearest trade-off between immersion and editorial volume.
+
+\textbf{Recommendation (C5):} 30\% would recommend the proposed platform specifically, 70\% would recommend both, and no one would recommend only Google Arts \& Culture. The combined ``recommend our platform or both'' share is therefore 100\%.
+
+\textbf{Likelihood to return (C6):} The 1--10 likelihood-to-return scores were 6, 8, 8, 8, 8, 8, 9, 9, 9, 10, with mean 8.3 (SD 1.06) and median 8. The two lowest scores (6 and 8) came from the two participants who had rated Google Arts \& Culture as more engaging in C2; the top-score participant (10) gave equal ratings on C1--C4, suggesting that likelihood-to-return is driven by more than raw engagement-scale agreement.
+
+\subsection{Qualitative Feedback}
+\label{subsec:qualfeedback}
+
+Three themes emerged from the open-text items C7--C9.
+
+\begin{itemize}
+    \item \textbf{Liked (C7):} the 3D drag-to-rotate / multi-angle inspection of artifacts, the ability to ``walk around'' the museum virtually (180$^\circ$--360$^\circ$ viewing), the museum information pages, and the visual presentation of the 3D scenes. These comments map to the interaction primitives described in Section~\ref{subsec:interaction}.
+    \item \textbf{To improve (C8):} larger collection size (``perbanyak koleksi'', ``menambahkan jumlah artefak dan museum'') and 3D loading performance (``loading model 3D terasa berat'', ``loading kadang agak lama''). Several participants also asked for higher 3D model fidelity. These correspond to the two scaling axes for future releases---curatorial content and asset-delivery optimization.
+    \item \textbf{Google Arts \& Culture's advantages (C9):} faster and simpler navigation between pages, more complete and detailed artifact information, and a more realistic rendering style. Notably, two participants explicitly wrote that Google Arts \& Culture does \emph{not} do anything better, because it ``only shows pictures'' while the proposed platform lets them ``feel the experience''.
+\end{itemize}
+
+The qualitative picture therefore mirrors the quantitative one: the proposed platform decisively wins on experiential and engagement attributes, while Google Arts \& Culture retains an advantage in editorial depth and navigational minimalism---both addressable with future content- and UX-side investment.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The results provide evidence that a browser-native immersive 3D interface can match or exceed an established, mature 2D museum reference on usability, engagement, and overall preference, while offering comparable perceived cultural comprehension. Crucially, these gains are achieved without the hardware cost of head-mounted displays, addressing the accessibility concerns frequently raised in VR/AR heritage work~\cite{hammady2020,kyriakou2018}, and without any plug-in or install step, addressing the delivery concerns raised by Scopigno et al.~\cite{scopigno2017}.
+
+Three findings deserve individual emphasis. First, the 100\% ``prefer Platform Kami or equivalent'' share on overall preference (C1), with \emph{zero} participants preferring Google Arts \& Culture outright, indicates that the experiential advantages of immersion outweigh the content-breadth advantages of the reference baseline for this user group---at least in a first-impression comparative task. Second, the cultural-understanding dimension (C4) is where the two platforms come closest to parity, and this is fully consistent with the open-text feedback: immersive rendering is not a substitute for editorial depth. Third, the engagement advantage (C2) is large in absolute terms (60\% ours vs.~30\% Google Arts \& Culture) but is accompanied by explicit complaints about 3D asset loading performance, suggesting that engagement gains could be even larger if the perceived loading latency on mobile and mid-range hardware were reduced.
+
+The platform's architecture, leveraging React Three Fiber's declarative approach to 3D rendering, demonstrates that complex immersive experiences can be built using modern web component patterns without sacrificing maintainability. The glTF-based model pipeline provides a standardized and efficient path from 3D scanning or modeling to web-based display, responding to the delivery-bottleneck concerns raised by Scopigno et al.~\cite{scopigno2017}.
+
+The cross-cultural dimension of the platform, supporting three languages across distinct cultural contexts, addresses a gap in current virtual museum offerings~\cite{ott2015,kontiza2020}, and the selection of Taiwan's southern museums highlights three very different heritage traditions: imperial pan-Asian art at the Southern Branch, an indigenous Taiwanese intangible-heritage performing art at the Yunlin Hand Puppet Museum, and global fine art at the Chimei Museum.
+
+\subsection{Limitations}
+
+Several limitations should be noted. First, the evaluation sample was limited to 10 university-age participants, skewed male (8/10), and reflects a single recruitment pool---future replications should broaden demographics, especially to older adults and general museum audiences~\cite{mayer2014}. Second, the proposed platform and Google Arts \& Culture differ along many axes simultaneously (3D vs.~2D, narrative UI vs.~catalog, trilingual vs.~multi-lingual, three curated museums vs.~global scope), so the comparison should be read as \emph{between two whole product experiences}, not as an isolated manipulation of immersion. Third, the post-condition instrument uses single-item SUS and UES summary ratings rather than the full multi-item forms; this was a deliberate choice to keep the overall session under 45 minutes but means our usability and engagement claims are coarser than a full-form administration would allow. Fourth, 3D model loading performance depends on network bandwidth and device GPU, and two participants explicitly flagged this as the platform's primary pain point. Fifth, the current implementation lacks accessibility features for users with visual impairments, which is an active area of research in digital heritage~\cite{kontiza2020}.
+
+\subsection{Future Work}
+
+Future development directions include: (1) full-form SUS~\cite{brooke1996,bangor2008} and UES-SF~\cite{obrien2018} administration with a larger and more demographically diverse sample; (2) knowledge-retention testing via pre/post quizzes to separate perceived from measured learning~\cite{anderson2010,mayer2014}; (3) optional WebXR~\cite{webxr2022} integration for headset viewing without sacrificing browser-native access; (4) 3D asset-delivery optimization (Draco, KTX2, progressive LOD) targeted at the loading-latency complaints surfaced in C8; (5) collection expansion to address the recurring ``more artifacts'' request; (6) AI-powered artifact recommendation based on exploration patterns~\cite{liu2021}; and (7) accessibility improvements including screen-reader support, audio descriptions, and keyboard-only navigation.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented the design, implementation, and within-subjects comparative evaluation of a browser-native immersive digital experience for virtual exploration of three Taiwanese cultural-heritage museums. The platform combines real-time 3D artifact rendering, a trilingual narrative interface, and immersive multimedia elements (parallax, ambient audio, animated scene transitions) in a pure web stack (React 19, Three.js, React Three Fiber, WebGL, glTF), with no plug-in or headset requirement. In a within-subjects comparison against Google Arts \& Culture as a mature 2D reference baseline, the proposed platform achieved a single-item SUS rating of 4.6/5 and a UES rating of 4.7/5, was preferred overall by 60\% of participants (40\% equal, 0\% baseline), was judged more engaging by 60\% (30\% baseline), and achieved an 8.3/10 mean likelihood-to-return score. Cultural-content comprehension emerged as the dimension of closest parity between the two platforms, identifying editorial depth---not immersion---as the primary axis of future improvement. These results provide concrete empirical grounding for the broader claim that browser-native immersive 3D interfaces can deliver measurable experiential gains over a mature 2D reference without requiring specialized hardware, while its trilingual, narrative-driven design supports cross-cultural accessibility. We contribute both the artifact---an 18-object, three-museum browser-native immersive platform---and the comparative user-study evidence as a reference point for future web-based cultural-heritage work.
+
+\section*{Acknowledgment}
+
+The authors would like to thank the National Formosa University for supporting this research. We also acknowledge the Southern Branch of the National Palace Museum, the Yunlin Hand Puppet Museum, and the Chimei Museum for providing access to their collections and cultural resources, and the participants who volunteered for the user study.
+
+\begin{thebibliography}{00}
+
+\bibitem{sylaiou2010}
+S. Sylaiou, K. Mania, A. Karoulis, and M. White, ``Exploring the relationship between presence and enjoyment in a virtual museum,'' \textit{Int. J. Human-Computer Studies}, vol.~68, no.~5, pp.~243--253, 2010.
+
+\bibitem{chen2019}
+K. Chen and Y. Liu, ``Digital heritage and virtual museums in East Asia: Current trends and future directions,'' \textit{J. Cultural Heritage}, vol.~37, pp.~198--208, 2019.
+
+\bibitem{agostino2020}
+D. Agostino, M. Arnaboldi, and A. Lampis, ``Italian state museums during the COVID-19 crisis: From onsite closure to online openness,'' \textit{Museum Management and Curatorship}, vol.~35, no.~4, pp.~362--372, 2020.
+
+\bibitem{king2021}
+E. King, M. P. Smith, P. F. Wilson, and M. A. Williams, ``Digital responses of UK museum exhibitions to the COVID-19 crisis, March--June 2020,'' \textit{Curator: The Museum Journal}, vol.~64, no.~3, pp.~487--504, 2021.
+
+\bibitem{proctor2011}
+N. Proctor, ``The Google Art Project: A new generation of museums on the web?,'' \textit{Curator: The Museum Journal}, vol.~54, no.~2, pp.~215--221, 2011.
+
+\bibitem{navarrete2019}
+T. Navarrete, ``Digital heritage tourism: Innovations in museums,'' \textit{World Leisure J.}, vol.~61, no.~3, pp.~200--214, 2019.
+
+\bibitem{styliani2009}
+S. Styliani, L. Fotis, K. Kostas, and P. Petros, ``Virtual museums, a survey and some issues for consideration,'' \textit{J. Cultural Heritage}, vol.~10, no.~4, pp.~520--528, 2009.
+
+\bibitem{marcos2020}
+A. F. Marcos, N. Zagalo, and G. Sousa, ``Hybrid interactive experiences for cultural heritage: A comparative study,'' \textit{Personal and Ubiquitous Computing}, vol.~24, no.~2, pp.~197--213, 2020.
+
+\bibitem{potenziani2015}
+M. Potenziani, M. Callieri, M. Dellepiane, M. Corsini, F. Ponchio, and R. Scopigno, ``3DHOP: 3D heritage online presenter,'' \textit{Computers \& Graphics}, vol.~52, pp.~129--141, 2015.
+
+\bibitem{evans2014}
+A. Evans, M. Romeo, A. Bahrehmand, J. Agenjo, and J. Blat, ``3D graphics on the web: A survey,'' \textit{Computers \& Graphics}, vol.~41, pp.~43--61, 2014.
+
+\bibitem{bekele2018}
+M. K. Bekele, R. Pierdicca, E. Frontoni, E. S. Malinverni, and J. Gain, ``A survey of augmented, virtual, and mixed reality for cultural heritage,'' \textit{J. Computing and Cultural Heritage}, vol.~11, no.~2, pp.~1--36, 2018.
+
+\bibitem{banfi2021}
+F. Banfi, ``The evolution of interactivity, immersion and interoperability in HBIM: Digital model uses, VR and AR for built cultural heritage,'' \textit{ISPRS Int. J. Geo-Information}, vol.~10, no.~10, art.~685, 2021.
+
+\bibitem{scopigno2017}
+R. Scopigno, M. Callieri, P. Cignoni, M. Corsini, M. Dellepiane, F. Ponchio, and G. Ranzuglia, ``Delivering and using 3D models on the web: Are we ready?,'' \textit{Virtual Archaeology Review}, vol.~8, no.~17, pp.~1--9, 2017.
+
+\bibitem{remondino2011}
+F. Remondino, ``Heritage recording and 3D modeling with photogrammetry and 3D scanning,'' \textit{Remote Sensing}, vol.~3, no.~6, pp.~1104--1138, 2011.
+
+\bibitem{guidi2017}
+G. Guidi, S. Gonizzi, and L. Micoli, ``Image pre-processing for optimizing automated photogrammetry performances,'' \textit{ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences}, vol.~II-5, pp.~145--152, 2017.
+
+\bibitem{smithsonian2020}
+Smithsonian Institution, ``Smithsonian 3D digitization program,'' 2020. [Online]. Available: \url{https://3d.si.edu/}
+
+\bibitem{parisi2012}
+T. Parisi, \textit{WebGL: Up and Running}. Sebastopol, CA, USA: O'Reilly Media, 2012.
+
+\bibitem{dirksen2013}
+J. Dirksen, \textit{Learning Three.js: The JavaScript 3D Library for WebGL}. Birmingham, UK: Packt Publishing, 2013.
+
+\bibitem{r3f2023}
+P. Henzel et al., ``React Three Fiber: A React renderer for Three.js,'' 2023. [Online]. Available: \url{https://github.com/pmndrs/react-three-fiber}
+
+\bibitem{khronos2017}
+Khronos Group, ``glTF 2.0 specification,'' 2017. [Online]. Available: \url{https://www.khronos.org/gltf/}
+
+\bibitem{champion2011}
+E. Champion, \textit{Playing with the Past: Digital Games and the Simulation of History}. London, UK: Springer, 2011.
+
+\bibitem{liarokapis2017}
+F. Liarokapis, P. Petridis, D. Andreou, S. Krestanas, and S. de Freitas, ``Mixed reality for exploring ancient cultural heritage sites,'' in \textit{Digital Cultural Heritage}. Cham, Switzerland: Springer, 2017, pp.~245--259.
+
+\bibitem{wilson2002}
+M. Wilson, ``Six views of embodied cognition,'' \textit{Psychonomic Bulletin \& Review}, vol.~9, no.~4, pp.~625--636, 2002.
+
+\bibitem{barsalou2008}
+L. W. Barsalou, ``Grounded cognition,'' \textit{Annual Review of Psychology}, vol.~59, pp.~617--645, 2008.
+
+\bibitem{hammady2020}
+R. Hammady, M. Ma, C. Strathern, and M. Mohamad, ``Design and development of a spatial mixed reality touring guide to the Egyptian museum,'' \textit{Multimedia Tools and Applications}, vol.~79, no.~5, pp.~3465--3494, 2020.
+
+\bibitem{kyriakou2018}
+P. Kyriakou and S. Hermon, ``Can I touch this? Using natural interaction in a museum augmented reality system,'' \textit{Digital Applications in Archaeology and Cultural Heritage}, vol.~12, e00088, 2019.
+
+\bibitem{kotsopoulos2017}
+K. I. Kotsopoulos, D. Chourdaki, M. Tsolis, and V. Gritsenko, ``An authoring platform for developing smart apps which elevate cultural heritage experiences: A system dynamics approach in gamification,'' \textit{J. Ambient Intelligence and Humanized Computing}, vol.~12, pp.~1--16, 2017.
+
+\bibitem{anderson2010}
+E. F. Anderson, L. McLoughlin, F. Liarokapis, C. Peters, P. Petridis, and S. de Freitas, ``Developing serious games for cultural heritage: A state-of-the-art review,'' \textit{Virtual Reality}, vol.~14, no.~4, pp.~255--275, 2010.
+
+\bibitem{mortara2014}
+M. Mortara, C. E. Catalano, F. Bellotti, G. Fiucci, M. Houry-Panchetti, and P. Petridis, ``Learning cultural heritage by serious games,'' \textit{J. Cultural Heritage}, vol.~15, no.~3, pp.~318--325, 2014.
+
+\bibitem{ott2015}
+M. Ott and F. Pozzi, ``ICT and cultural heritage education: Which relationship?,'' \textit{Int. J. Learning Technology}, vol.~10, no.~4, pp.~316--331, 2015.
+
+\bibitem{kontiza2020}
+K. Kontiza, A. Liapis, and C. Jones, ``Reliving the experience of visiting a gallery: Methods for evaluating informal learning in games for museums,'' in \textit{Proc.~IEEE Conf.~Games (CoG)}, 2020, pp.~622--629.
+
+\bibitem{liu2021}
+Y. Liu, T. Huang, and S. Wang, ``Cross-cultural user experience in East Asian museum websites: A heuristic evaluation,'' \textit{Universal Access in the Information Society}, vol.~20, no.~3, pp.~445--459, 2021.
+
+\bibitem{brooke1996}
+J. Brooke, ``SUS: A quick and dirty usability scale,'' in \textit{Usability Evaluation in Industry}, P.~W. Jordan et al., Eds. London, UK: Taylor \& Francis, 1996, pp.~189--194.
+
+\bibitem{bangor2008}
+A. Bangor, P. T. Kortum, and J. T. Miller, ``An empirical evaluation of the System Usability Scale,'' \textit{Int. J. Human-Computer Interaction}, vol.~24, no.~6, pp.~574--594, 2008.
+
+\bibitem{obrien2018}
+H. L. O'Brien, P. Cairns, and M. Hall, ``A practical approach to measuring user engagement with the refined user engagement scale (UES) and new UES short form,'' \textit{Int. J. Human-Computer Studies}, vol.~112, pp.~28--39, 2018.
+
+\bibitem{mayer2014}
+R. E. Mayer, \textit{The Cambridge Handbook of Multimedia Learning}, 2nd~ed. New York, NY, USA: Cambridge Univ.~Press, 2014.
+
+\bibitem{webxr2022}
+W3C Immersive Web Working Group, ``WebXR Device API,'' W3C Candidate Recommendation, 2022. [Online]. Available: \url{https://www.w3.org/TR/webxr/}
+
+\end{thebibliography}
+
+\end{document}

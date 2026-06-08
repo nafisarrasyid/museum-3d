@@ -1,0 +1,127 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="porcelainBg" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FBF8EE"/>
+      <stop offset="50%" stop-color="#EDE6D0"/>
+      <stop offset="100%" stop-color="#C6BCA0"/>
+    </linearGradient>
+    <linearGradient id="cobalt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E62A0"/>
+      <stop offset="60%" stop-color="#1B3A72"/>
+      <stop offset="100%" stop-color="#0D2148"/>
+    </linearGradient>
+    <pattern id="paperTexture" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="0.4" fill="#3A2B0D" opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#porcelainBg)"/>
+  <rect width="800" height="600" fill="url(#paperTexture)"/>
+
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="url(#cobalt)" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="url(#cobalt)" stroke-width="0.6" opacity="0.5"/>
+  <g stroke="url(#cobalt)" stroke-width="1.4" fill="none">
+    <path d="M 36 70 L 36 36 L 70 36"/>
+    <path d="M 764 70 L 764 36 L 730 36"/>
+    <path d="M 36 530 L 36 564 L 70 564"/>
+    <path d="M 764 530 L 764 564 L 730 564"/>
+  </g>
+
+  <!-- Cloud band pattern — horizontal rows -->
+  <g transform="translate(400, 300)">
+    <!-- Upper decorative band -->
+    <g transform="translate(0, -200)">
+      <rect x="-280" y="-20" width="560" height="40" fill="none" stroke="url(#cobalt)" stroke-width="1.5"/>
+      <!-- Ruyi head collar motifs -->
+      <g stroke="url(#cobalt)" stroke-width="1.2" fill="none">
+        <path d="M -260 -8 Q -250 -16 -230 -10 Q -220 0 -230 8 Q -250 12 -260 8 Z"/>
+        <path d="M -200 -8 Q -190 -16 -170 -10 Q -160 0 -170 8 Q -190 12 -200 8 Z"/>
+        <path d="M -140 -8 Q -130 -16 -110 -10 Q -100 0 -110 8 Q -130 12 -140 8 Z"/>
+        <path d="M -80 -8 Q -70 -16 -50 -10 Q -40 0 -50 8 Q -70 12 -80 8 Z"/>
+        <path d="M -20 -8 Q -10 -16 10 -10 Q 20 0 10 8 Q -10 12 -20 8 Z"/>
+        <path d="M 40 -8 Q 50 -16 70 -10 Q 80 0 70 8 Q 50 12 40 8 Z"/>
+        <path d="M 100 -8 Q 110 -16 130 -10 Q 140 0 130 8 Q 110 12 100 8 Z"/>
+        <path d="M 160 -8 Q 170 -16 190 -10 Q 200 0 190 8 Q 170 12 160 8 Z"/>
+        <path d="M 220 -8 Q 230 -16 250 -10 Q 260 0 250 8 Q 230 12 220 8 Z"/>
+      </g>
+      <!-- Dots at center of each ruyi -->
+      <g fill="url(#cobalt)">
+        <circle cx="-245" cy="0" r="1.5"/>
+        <circle cx="-185" cy="0" r="1.5"/>
+        <circle cx="-125" cy="0" r="1.5"/>
+        <circle cx="-65" cy="0" r="1.5"/>
+        <circle cx="-5" cy="0" r="1.5"/>
+        <circle cx="55" cy="0" r="1.5"/>
+        <circle cx="115" cy="0" r="1.5"/>
+        <circle cx="175" cy="0" r="1.5"/>
+        <circle cx="235" cy="0" r="1.5"/>
+      </g>
+    </g>
+
+    <!-- Middle: scrolling cloud band -->
+    <g transform="translate(0, -100)">
+      <rect x="-280" y="-30" width="560" height="60" fill="none" stroke="url(#cobalt)" stroke-width="1.5"/>
+      <g stroke="url(#cobalt)" stroke-width="1.6" fill="none" stroke-linecap="round">
+        <!-- Cloud swirls -->
+        <path d="M -270 0 Q -260 -15 -245 -10 Q -230 0 -245 10 Q -260 15 -270 0 Z"/>
+        <path d="M -235 -5 Q -220 -20 -200 -10 Q -195 0 -210 5"/>
+        <path d="M -180 0 Q -170 -15 -155 -10 Q -140 0 -155 10 Q -170 15 -180 0 Z"/>
+        <path d="M -145 -5 Q -130 -20 -110 -10 Q -105 0 -120 5"/>
+        <path d="M -90 0 Q -80 -15 -65 -10 Q -50 0 -65 10 Q -80 15 -90 0 Z"/>
+        <path d="M -55 -5 Q -40 -20 -20 -10 Q -15 0 -30 5"/>
+        <path d="M 0 0 Q 10 -15 25 -10 Q 40 0 25 10 Q 10 15 0 0 Z"/>
+        <path d="M 35 -5 Q 50 -20 70 -10 Q 75 0 60 5"/>
+        <path d="M 90 0 Q 100 -15 115 -10 Q 130 0 115 10 Q 100 15 90 0 Z"/>
+        <path d="M 125 -5 Q 140 -20 160 -10 Q 165 0 150 5"/>
+        <path d="M 180 0 Q 190 -15 205 -10 Q 220 0 205 10 Q 190 15 180 0 Z"/>
+        <path d="M 215 -5 Q 230 -20 250 -10 Q 255 0 240 5"/>
+      </g>
+    </g>
+
+    <!-- Lower: wave/rock band -->
+    <g transform="translate(0, 20)">
+      <rect x="-280" y="-30" width="560" height="60" fill="none" stroke="url(#cobalt)" stroke-width="1.5"/>
+      <g stroke="url(#cobalt)" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <!-- Stacked waves -->
+        <path d="M -280 20 Q -260 5 -240 20"/>
+        <path d="M -240 20 Q -220 5 -200 20"/>
+        <path d="M -200 20 Q -180 5 -160 20"/>
+        <path d="M -160 20 Q -140 5 -120 20"/>
+        <path d="M -120 20 Q -100 5 -80 20"/>
+        <path d="M -80 20 Q -60 5 -40 20"/>
+        <path d="M -40 20 Q -20 5 0 20"/>
+        <path d="M 0 20 Q 20 5 40 20"/>
+        <path d="M 40 20 Q 60 5 80 20"/>
+        <path d="M 80 20 Q 100 5 120 20"/>
+        <path d="M 120 20 Q 140 5 160 20"/>
+        <path d="M 160 20 Q 180 5 200 20"/>
+        <path d="M 200 20 Q 220 5 240 20"/>
+        <path d="M 240 20 Q 260 5 280 20"/>
+        <!-- Upper wave crest line -->
+        <path d="M -260 -5 Q -240 -20 -220 -5"/>
+        <path d="M -200 -5 Q -180 -20 -160 -5"/>
+        <path d="M -140 -5 Q -120 -20 -100 -5"/>
+        <path d="M -80 -5 Q -60 -20 -40 -5"/>
+        <path d="M -20 -5 Q 0 -20 20 -5"/>
+        <path d="M 40 -5 Q 60 -20 80 -5"/>
+        <path d="M 100 -5 Q 120 -20 140 -5"/>
+        <path d="M 160 -5 Q 180 -20 200 -5"/>
+        <path d="M 220 -5 Q 240 -20 260 -5"/>
+      </g>
+    </g>
+
+    <!-- Reign mark -->
+    <g transform="translate(0, 150)">
+      <rect x="-80" y="-18" width="160" height="44" fill="none" stroke="url(#cobalt)" stroke-width="1"/>
+      <text text-anchor="middle" y="14" font-family="serif" font-size="22" fill="url(#cobalt)" letter-spacing="4">大明隆慶年製</text>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="82" text-anchor="middle" font-family="serif" font-size="16" fill="url(#cobalt)" letter-spacing="3">雲紋海水紋飾帶・底款</text>
+
+  <!-- Catalog stamp -->
+  <g transform="translate(680, 550)">
+    <rect x="-58" y="-13" width="116" height="26" fill="none" stroke="url(#cobalt)" stroke-width="0.7"/>
+    <text text-anchor="middle" y="5" font-family="monospace" font-size="11" fill="url(#cobalt)" letter-spacing="1.5" opacity="0.85">NMTH · 03</text>
+  </g>
+</svg>

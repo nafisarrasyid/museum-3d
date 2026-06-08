@@ -1,0 +1,154 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Microsoft YaHei}
+
+\hypersetup{colorlinks=true, linkcolor=blue!70!black, urlcolor=blue!70!black}
+
+\titleformat{\section}{\Large\bfseries\color{blue!30!black}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{blue!40!black}}{\thesubsection}{0.6em}{}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Supplementary Material: Study Protocol and Questionnaire Instrument}\\[4pt]
+\large A Browser-Native Immersive Digital Experience for Virtual Museum Exploration}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Purpose of this document}
+
+This supplementary document accompanies the main paper and specifies, in full, (i) the protocol used to guide each participant through both the proposed platform (\emph{``Platform Kami''}) and the 2D reference baseline (Google Arts \& Culture), and (ii) the three questionnaires (Pre-Study, Post-Condition, Comparative) that were administered in fixed order around those two guided-use phases. Every item reproduced below corresponds one-to-one to a column in the raw response CSVs that were analyzed in the main paper.
+
+\section{Overall flow}
+
+Each session takes approximately \textbf{30--45 minutes} per participant and consists of the following five steps, always administered in this sequence:
+
+\begin{enumerate}
+    \item \textbf{Consent \& demographics} $\rightarrow$ \emph{Pre-Study Questionnaire} (items A1--A7).
+    \item \textbf{Guided use of Platform~A} (counterbalanced: for half of participants this is the proposed platform, for the other half it is Google Arts \& Culture).
+    \item \textbf{Guided use of Platform~B} (the platform not used in step 2).
+    \item \textbf{Post-condition ratings} $\rightarrow$ \emph{Post-Condition Questionnaire} (items B1--B8), rating the proposed platform.
+    \item \textbf{Head-to-head comparison} $\rightarrow$ \emph{Comparative Questionnaire} (items C1--C9), directly comparing the two platforms.
+\end{enumerate}
+
+The two platforms are presented in counterbalanced order (Platform~A / Platform~B) across participants to mitigate order effects. The Pre-Study Questionnaire is always administered before either platform is opened.
+
+\section{Guided-use script (identical for both platforms)}
+
+For each platform, the facilitator gives the participant the same six-step script and does not intervene unless the participant asks for help:
+
+\begin{enumerate}
+    \item Start from the home / landing page of the platform.
+    \item Browse the available museums (for Google Arts \& Culture, any Taiwan-related or comparable cultural-heritage collection is acceptable).
+    \item Open the detail page of at least one museum.
+    \item Inspect at least three artifacts.
+    \item Where the platform allows it, \textbf{rotate, zoom, and examine each artifact from multiple angles}. On the proposed platform this is done via \emph{OrbitControls} (click-and-drag to rotate, scroll / pinch to zoom, right-click-drag to pan); on Google Arts \& Culture via whatever interaction the platform natively exposes.
+    \item \textbf{Freely explore} for as long as the participant wishes, within a 10--15-minute soft cap. For the proposed platform only, the participant is additionally asked to \textbf{toggle the language selector at least once} to confirm that EN / ID / TW trilingual switching works end-to-end.
+\end{enumerate}
+
+The facilitator logs only two things during guided use: (i) whether each step was completed, and (ii) the platform order (A $=$ Our / B $=$ Google A\&C, or vice versa). No performance timings are recorded \emph{during} the session; exploration-time perceptions are instead collected self-reported in item B8.
+
+\section{Pre-Study Questionnaire (A1--A7)}
+
+Administered once, at the very start of the session, before either platform is opened. Items map one-to-one to the columns in \texttt{PRE-STUDY QUESTIONNAIRE.csv}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.7cm}p{6.2cm}p{8cm}}
+\toprule
+\textbf{Id} & \textbf{Question} & \textbf{Response options} \\
+\midrule
+A1 & Age & 18--20 / 21--23 / 24--29 / 30--39 / 40+ \\
+A2 & Gender & Male / Female / Other / Prefer not to say \\
+A3 & Highest education & SMA/SMK (senior high) / Diploma (D1--D3) / Bachelor (S1) / Master (S2) / Doctorate (S3) \\
+A4 & Physical museum visits in the past year & Never / 1--2 / 3--5 / 6+ \\
+A5 & Prior use of virtual museum websites & Never / 1--2 times / Several times \\
+A6 & 3D application / game usage frequency & 1 (never) --- 5 (very often) \\
+A7 & Comfort with English & Basic / Intermediate / Advanced / Native \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Post-Condition Questionnaire (B1--B8)}
+
+Administered once, after both platforms have been used, to summarize the participant's rating of \emph{the proposed platform}. All rating items use a 5-point Likert scale (1 = strongly disagree / very poor, 5 = strongly agree / excellent).
+
+B1--B7 are \textbf{single-item summary ratings}; they are \emph{not} the full SUS/UES multi-item instruments. This is a deliberate choice to keep the session under 45 minutes. Full-form SUS / UES-SF administration is listed as future work.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.7cm}p{6.5cm}p{7.8cm}}
+\toprule
+\textbf{Id} & \textbf{Dimension} & \textbf{Item wording (as shown to the participant)} \\
+\midrule
+B1 & \textbf{System Usability Scale (SUS) summary} & ``Overall, to what extent does this system feel practical, easy to learn, and functional without significant technical issues?'' (1--5) \\
+B2 & \textbf{User Engagement Scale (UES) summary} & ``Overall, how do you rate this system in terms of ease of use, visual appeal, comfort, and usefulness?'' (1--5) \\
+B3 & Artifact-information understanding & ``After using this platform, I feel I understand the artifacts shown better.'' (1--5) \\
+B4 & Historical / cultural context & ``This platform helps me understand the historical or cultural context of the artifacts.'' (1--5) \\
+B5 & Information clarity & ``The information presented on this platform is easy to understand.'' (1--5) \\
+B6 & New knowledge acquired & ``I feel I gained new knowledge about museums or artifacts after using this platform.'' (1--5) \\
+B7 & Engaging learning & ``This platform helps me learn museum content in an engaging way.'' (1--5) \\
+B8 & Perceived / desired exploration time & \emph{(a)} ``How long do you feel you have spent on this platform?'' $\in$ \{$<$5, 5--10, 10--15, $>$15\,min\}; \emph{(b)} ``If you were not time-limited, how much longer would you like to continue exploring?'' $\in$ \{$\sim$5 more min, $\sim$10 more min, $>$20 more min\} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Comparative Questionnaire (C1--C9)}
+
+Administered last. Items C1--C5 are categorical head-to-head items with a three-valued response set \{\textbf{Platform Kami}, \textbf{Both equal / No preference}, \textbf{Google Arts \& Culture}\} (C1--C4) or \{\textbf{Platform Kami}, \textbf{Both (recommend both)}, \textbf{Google Arts \& Culture}\} (C5). C6 is a 1--10 ordinal scale. C7--C9 are free-text.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.7cm}p{6.5cm}p{7.8cm}}
+\toprule
+\textbf{Id} & \textbf{Dimension} & \textbf{Item wording} \\
+\midrule
+C1 & Overall preference & ``Which platform did you prefer overall?'' \\
+C2 & Engagement & ``Which platform felt more engaging?'' \\
+C3 & Learnability & ``Which platform was easier to learn to use?'' \\
+C4 & Cultural-content understanding & ``Which platform helped you understand the cultural content better?'' \\
+C5 & Recommendation & ``Which platform would you recommend to a friend?'' (allowed answer ``Both'') \\
+C6 & Likelihood to return & ``How likely are you to return and use \textbf{Platform Kami} again?'' (1 = very unlikely, 10 = very likely) \\
+C7 & Most-liked feature (free text) & ``Which feature of Platform Kami did you like the most?'' \\
+C8 & Most-needed improvement (free text) & ``Which feature of Platform Kami most needs improvement?'' \\
+C9 & Baseline strength (free text) & ``In your opinion, what does Google Arts \& Culture do better than Platform Kami?'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mapping of instruments to research questions}
+
+\begin{itemize}
+    \item \textbf{RQ1 (Usability):} B1; supported by C3 (learnability head-to-head).
+    \item \textbf{RQ2 (Engagement):} B2; supported by C2 (engagement head-to-head).
+    \item \textbf{RQ3 (Content Understanding):} B3, B4, B5, B6, B7; supported by C4 (cultural-understanding head-to-head).
+    \item \textbf{RQ4 (Preference and Retention):} C1 (overall preference), C5 (recommendation), C6 (likelihood to return), B8 (desired continuation).
+    \item \textbf{Demographic context:} A1--A7 are used only to characterize the sample and to sanity-check that the group was not unusually experienced with either museums (A4--A5) or 3D interfaces (A6).
+    \item \textbf{Qualitative triangulation:} C7--C9 are used to interpret the quantitative results, especially the balanced C4 outcome.
+\end{itemize}
+
+\section{Facilitator reminders}
+
+\begin{itemize}
+    \item Do not volunteer hints during guided use; only answer direct questions about navigation, and do so neutrally for both platforms.
+    \item Remind the participant that there are no ``right'' answers and that critical feedback is welcome; this is particularly important for item C9, which explicitly invites the participant to say what Google Arts \& Culture does better.
+    \item After step 3, ensure the participant takes a short (1--2\,min) break before starting the Post-Condition Questionnaire, to reduce recency bias on whichever platform was used second.
+    \item Retain the raw CSV export of all three questionnaires as the source of truth. All numerical results in the main paper are derived directly from those rows.
+\end{itemize}
+
+\end{document}
